@@ -1,0 +1,80 @@
+/* =========================================================
+   AYLO Église — mascotte libre (à charger après style.css)
+   1 Conteneur · 2 Sprite & animations · 3 Bulle · 4 Anneau doré
+========================================================= */
+
+/* ---------- 1. Conteneur (déplacé par transform depuis bot.js) ---------- */
+.aylo { position: fixed; left: 0; top: 0; z-index: 905; opacity: 0; pointer-events: none; will-change: transform; transition-property: transform, opacity; transition-duration: 0ms, 300ms; transition-timing-function: cubic-bezier(.45, .05, .3, 1), ease; }
+.aylo.is-ready { opacity: 1; }
+body.menu-open .aylo { opacity: 0 !important; visibility: hidden; }
+.aylo.dragging { transition-duration: 0ms, 0ms !important; }
+.aylo-body { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: grab; pointer-events: auto; touch-action: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.aylo.dragging .aylo-body { cursor: grabbing; }
+.aylo-body:focus-visible { outline: 3px dashed var(--sky-accent); outline-offset: 4px; border-radius: 24px; }
+.aylo-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 2. Sprite & animations ---------- */
+.aylo-tilt { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; transition: transform .3s ease; }
+.aylo.walking[data-facing="right"] .aylo-tilt { transform: rotate(4deg); }
+.aylo.walking[data-facing="left"]  .aylo-tilt { transform: rotate(-4deg); }
+.aylo-sprite { position: relative; display: block; width: 100%; height: 100%; transform-origin: 50% 92%; filter: drop-shadow(0 12px 10px rgba(0, 15, 41, .3)); animation: ayloFloat 3.6s ease-in-out infinite; }
+.aylo-img, .aylo-face { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+.aylo-face { overflow: visible; }
+.aylo-face .expr { filter: drop-shadow(0 0 3px rgba(255, 230, 0, .8)); }
+.aylo-face .eye, .aylo-face .mouth { transform-box: fill-box; transform-origin: center; }
+.aylo-face .eye { transition: transform .07s; }
+.aylo.blink .eye { transform: scaleY(.08); }
+.aylo-face .mouth { animation: ayloTalk .26s ease-in-out infinite alternate; }
+.aylo-face .zz { animation: ayloZ 2.4s ease-in-out infinite; }
+
+.aylo.walking .aylo-sprite { animation: ayloWalk .36s ease-in-out infinite alternate; }
+.aylo.waving .aylo-sprite { animation: ayloWave 1.8s ease-in-out; }
+.aylo.jump .aylo-sprite { animation: ayloHop .7s cubic-bezier(.3, 1.6, .5, 1); }
+.aylo.dragging .aylo-sprite { animation: none; transform: scale(1.08); filter: drop-shadow(0 22px 16px rgba(0, 15, 41, .35)); }
+.aylo[data-state="sleep"] .aylo-sprite { animation-duration: 5.5s; }
+
+@keyframes ayloFloat { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-6px) rotate(1.2deg); } }
+@keyframes ayloWalk  { from { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(0); } to { transform: translateY(0) rotate(3deg); } }
+@keyframes ayloWave  { 0%, 100% { transform: rotate(0); } 20% { transform: translateY(-6px) rotate(-8deg); } 40% { transform: rotate(6deg); } 60% { transform: translateY(-4px) rotate(-5deg); } 80% { transform: rotate(3deg); } }
+@keyframes ayloHop   { 0% { transform: none; } 30% { transform: translateY(-24px) scale(.96, 1.06); } 55% { transform: scale(1.08, .9); } 75% { transform: scale(.98, 1.03); } 100% { transform: none; } }
+@keyframes ayloTalk  { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+@keyframes ayloZ     { 0% { opacity: 0; transform: translate(0, 0); } 50% { opacity: 1; transform: translate(4px, -8px); } 100% { opacity: 0; transform: translate(8px, -16px); } }
+
+/* ---------- 3. Bulle de dialogue ---------- */
+.aylo-bubble { position: absolute; left: 50%; width: max-content; min-width: 160px; max-width: min(280px, calc(100vw - 24px)); padding: 12px 14px; border: 1px solid var(--gold); border-radius: 18px; background: var(--surface); box-shadow: 0 18px 40px rgba(0, 15, 41, .28); color: var(--text); font-size: .88rem; line-height: 1.5; visibility: hidden; opacity: 0; pointer-events: none; transform: translateX(calc(-50% + var(--bx, 0px))) scale(.9); transition: opacity .2s ease, transform .3s var(--transition), visibility 0s linear .3s; }
+.aylo[data-bubble="above"] .aylo-bubble { bottom: calc(100% + 12px); transform-origin: 50% 100%; }
+.aylo[data-bubble="below"] .aylo-bubble { top: calc(100% + 12px); transform-origin: 50% 0; }
+.aylo-bubble.show { visibility: visible; opacity: 1; pointer-events: auto; transform: translateX(calc(-50% + var(--bx, 0px))) scale(1); transition-delay: 0s; }
+
+/* Queue : reste pointée vers le robot même si la bulle est décalée */
+.aylo-bubble::after { content: ""; position: absolute; left: calc(50% - var(--bx, 0px)); width: 14px; height: 14px; background: var(--surface); border: 1px solid var(--gold); }
+.aylo[data-bubble="above"] .aylo-bubble::after { bottom: -8px; border-top: 0; border-left: 0; transform: translateX(-50%) rotate(45deg); }
+.aylo[data-bubble="below"] .aylo-bubble::after { top: -8px; border-right: 0; border-bottom: 0; transform: translateX(-50%) rotate(45deg); }
+
+/* Texte : une couche invisible fixe la taille, l'autre tape le message */
+.aylo-text { display: grid; padding-right: 14px; }
+.aylo-text > * { grid-area: 1 / 1; }
+.aylo-ghost { visibility: hidden; }
+.aylo-text strong { font-weight: 800; color: var(--blue-light); }
+.aylo-step { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: rgba(212, 175, 55, .18); color: var(--gold); font-size: .7rem; font-weight: 800; vertical-align: 1px; }
+.aylo-close { position: absolute; top: 4px; right: 6px; width: 24px; height: 24px; border: 0; background: none; color: var(--text-light); font-size: 18px; line-height: 1; }
+.aylo-close:hover { color: var(--text); }
+
+.aylo-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.aylo-actions:empty { display: none; }
+.aylo-chip { padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-soft); color: var(--text); font: inherit; font-size: .78rem; font-weight: 700; text-decoration: none; transition: var(--transition); }
+.aylo-chip:hover { border-color: var(--gold); transform: translateY(-1px); }
+.aylo-chip.is-primary { background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-color: transparent; color: var(--blue-deep); }
+.aylo-chip.is-ghost { background: transparent; color: var(--text-light); }
+
+/* ---------- 4. Anneau doré autour de l'élément montré ---------- */
+.aylo-spot { position: fixed; z-index: 890; border: 2px solid var(--gold); border-radius: 16px; box-shadow: 0 0 0 4px var(--gold-glow), 0 0 28px 4px var(--gold-glow); opacity: 0; pointer-events: none; transition: opacity .25s ease, left .35s var(--transition), top .35s var(--transition), width .35s var(--transition), height .35s var(--transition); }
+.aylo-spot.on { opacity: 1; animation: ayloRing 1.8s ease-in-out infinite; }
+@keyframes ayloRing { 50% { box-shadow: 0 0 0 8px rgba(212, 175, 55, .14), 0 0 38px 8px var(--gold-glow); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .aylo *, .aylo-spot { animation: none !important; }
+    .aylo, .aylo-bubble, .aylo-spot, .aylo-tilt { transition-duration: .01ms !important; }
+}
+
+
