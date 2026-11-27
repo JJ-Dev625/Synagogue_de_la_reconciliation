@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Galerie photos de La Synagogue de la Réconciliation de Jésus-Christ parmi les Nations.">
+  <title>Photos | Multimédia — La Synagogue de la Réconciliation</title>
+
+  <link rel="manifest" href="../../manifest.json">
+  <meta name="theme-color" content="#001638">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/multimedia.css">
+  <link rel="stylesheet" href="../../css/photos.css">
+  <link rel="stylesheet" href="../../css/bot2.css">
+</head>
+<body data-page="photos">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="../../Index.html" class="logo" aria-label="Accueil">
+        <img src="../../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <div class="logo-text">
+          <span class="logo-title">La Synagogue</span>
+          <span class="logo-subtitle">Des Nations</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="../../Index.html" class="nav-link">Accueil</a>
+        <a href="../a-propos.html" class="nav-link">L'Église</a>
+        <a href="../programme.html" class="nav-link">Programmes</a>
+
+        <div class="dropdown-desktop">
+          <a href="../communaute/index.html" class="nav-link dropdown-toggle">
+            Communauté <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="../communaute/louange.html"><i class="fa-solid fa-music"></i> Louange</a>
+            <a href="../communaute/jeunes.html"><i class="fa-solid fa-user-graduate"></i> Jeunesse</a>
+            <a href="../communaute/intercession.html"><i class="fa-solid fa-hands-praying"></i> Intercession</a>
+            <a href="../communaute/ecodim.html"><i class="fa-solid fa-child-reaching"></i> Ecodim</a>
+            <a href="../communaute/securite-accueil.html"><i class="fa-solid fa-shield-heart"></i> Sécurité &amp; Accueil</a>
+            <a href="../communaute/audiovisuel.html"><i class="fa-solid fa-video"></i> Audiovisuel</a>
+          </div>
+        </div>
+
+        <a href="index.html" class="nav-link active">Médias</a>
+        <a href="../pour-vous.html" class="nav-link">Pour vous</a>
+        <a href="../contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="direct.html" class="live-badge-btn" title="Suivre le culte en direct">
+          <span class="live-pulse"></span>
+          <span>LIVE</span>
+        </a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Changer de thème">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sideMenu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU MOBILE -->
+  <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
+  <aside id="sideMenu" class="side-menu" aria-hidden="true">
+    <div class="side-menu-header">
+      <div class="drawer-logo">
+        <img src="../../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <span>La Synagogue de la Réconciliation</span>
+      </div>
+      <button id="closeMenu" class="close-menu" type="button" aria-label="Fermer le menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" aria-label="Menu mobile">
+      <a href="../a-propos.html"><i class="fa-solid fa-church"></i><span>L'Église &amp; Vision</span></a>
+
+      <button id="multimediaToggle" class="community-toggle open" type="button" aria-expanded="true" aria-controls="multimediaSubmenu">
+        <span><i class="fa-solid fa-photo-film"></i>Multimédia</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="multimediaSubmenu" class="community-submenu open">
+        <a href="index.html"><i class="fa-solid fa-photo-film"></i>Accueil multimédia</a>
+        <a href="direct.html"><i class="fa-solid fa-tower-broadcast"></i>Direct</a>
+        <a href="photos.html" class="active" aria-current="page"><i class="fa-solid fa-images"></i>Photos</a>
+        <a href="videos.html"><i class="fa-solid fa-video"></i>Vidéos</a>
+        <a href="documents.html"><i class="fa-solid fa-file-pdf"></i>Documents</a>
+      </div>
+
+      <button id="communityToggle" class="community-toggle" type="button" aria-expanded="false" aria-controls="communitySubmenu">
+        <span><i class="fa-solid fa-globe"></i>Départements &amp; Œuvres</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="communitySubmenu" class="community-submenu">
+        <a href="../communaute/index.html"><i class="fa-solid fa-users"></i>Toutes les communautés</a>
+        <a href="../communaute/louange.html"><i class="fa-solid fa-music"></i>Louange</a>
+        <a href="../communaute/jeunes.html"><i class="fa-solid fa-user-graduate"></i>Jeunesse Globale</a>
+        <a href="../communaute/intercession.html"><i class="fa-solid fa-hands-praying"></i>Intercession</a>
+        <a href="../communaute/ecodim.html"><i class="fa-solid fa-child-reaching"></i>Ecodim</a>
+        <a href="../communaute/securite-accueil.html"><i class="fa-solid fa-shield-heart"></i>Sécurité &amp; Accueil</a>
+        <a href="../communaute/audiovisuel.html"><i class="fa-solid fa-video"></i>Audiovisuel</a>
+      </div>
+
+      <button id="ayloSidebarToggle" class="community-toggle aylo-sidebar-toggle" type="button" role="switch" aria-checked="true" aria-label="Activer ou désactiver Aylo">
+        <span><i class="fa-solid fa-robot"></i>Assistant Aylo</span>
+        <span id="ayloSidebarStatus" class="aylo-toggle-state">Activé</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+    <!-- HERO -->
+    <section class="media-hero" style="background-image: url('../../images/01.jpg');">
+      <div class="media-hero-overlay"></div>
+      <div class="container media-hero-content">
+        <span class="section-badge-sub">Galerie Multimédia</span>
+        <h1>Nos <span>photos</span></h1>
+        <p>
+          Revivez les moments forts de la vie de notre Église à travers nos différentes galeries.
+        </p>
+      </div>
+    </section>
+
+    <!-- SOUS-NAVIGATION MULTIMÉDIA -->
+    <section class="media-subnav-bar">
+      <div class="container">
+        <nav class="media-subnav-links" aria-label="Navigation multimédia">
+          <a href="index.html" class="media-subnav-link">
+            <i class="fa-solid fa-photo-film"></i>
+            <span>Multimédia</span>
+          </a>
+          <a href="photos.html" class="media-subnav-link active" aria-current="page">
+            <i class="fa-solid fa-images"></i>
+            <span>Photos</span>
+          </a>
+          <a href="videos.html" class="media-subnav-link">
+            <i class="fa-solid fa-video"></i>
+            <span>Vidéos</span>
+          </a>
+          <a href="documents.html" class="media-subnav-link">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>Documents</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- FILTRES -->
+    <section class="section media-section photos-filter-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge-sub">Explorer</span>
+          <h2>Parcourir les <span>photos</span></h2>
+        </div>
+
+        <div class="photos-filters-bar">
+          <div class="photos-filter-group">
+            <label for="photoYear">Année</label>
+            <select id="photoYear" name="photoYear">
+              <option value="all">Toutes les années</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+            </select>
+          </div>
+
+          <div class="photos-filter-group">
+            <label for="photoCategory">Événement</label>
+            <select id="photoCategory" name="photoCategory">
+              <option value="all">Tous les événements</option>
+              <option value="culte">Cultes</option>
+              <option value="conference">Conférences</option>
+              <option value="jeunesse">Jeunesse</option>
+              <option value="evangelisation">Évangélisation</option>
+              <option value="special">Événements spéciaux</option>
+            </select>
+          </div>
+
+          <button type="button" id="resetPhotoFilters" class="btn btn-outline-gold">
+            <i class="fa-solid fa-rotate-left"></i> Réinitialiser
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIES -->
+    <section class="section media-section media-section-alt">
+      <div class="container">
+        <!-- ANNÉE 2026 -->
+        <div class="photo-year" data-year="2026">
+          <div class="photo-year-heading">
+            <span class="section-badge-sub">Archives</span>
+            <h2>2026</h2>
+          </div>
+
+          <div class="photos-gallery-grid">
+            <article class="photos-gallery-card" data-category="culte">
+              <div class="photos-gallery-media">
+                <img src="../../images/01.jpg" alt="Moments de culte en 2026" loading="lazy">
+                <span class="photos-gallery-badge"><i class="fa-solid fa-images"></i> Cultes</span>
+              </div>
+              <div class="photos-gallery-body">
+                <span class="photos-gallery-date">2026</span>
+                <h3>Moments de culte</h3>
+                <p>Retrouvez les moments forts de nos cultes.</p>
+                <button type="button" class="photos-gallery-btn gallery-open" data-gallery="culte-2026">
+                  Voir la galerie <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </article>
+
+            <article class="photos-gallery-card" data-category="jeunesse">
+              <div class="photos-gallery-media">
+                <img src="../../images/02.jpg" alt="Activités des jeunes en 2026" loading="lazy">
+                <span class="photos-gallery-badge"><i class="fa-solid fa-images"></i> Jeunesse</span>
+              </div>
+              <div class="photos-gallery-body">
+                <span class="photos-gallery-date">2026</span>
+                <h3>Activités des jeunes</h3>
+                <p>Les moments forts de la communauté des jeunes.</p>
+                <button type="button" class="photos-gallery-btn gallery-open" data-gallery="jeunes-2026">
+                  Voir la galerie <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </article>
+
+            <article class="photos-gallery-card" data-category="special">
+              <div class="photos-gallery-media">
+                <img src="../../images/01.jpg" alt="Événements spéciaux en 2026" loading="lazy">
+                <span class="photos-gallery-badge"><i class="fa-solid fa-images"></i> Spécial</span>
+              </div>
+              <div class="photos-gallery-body">
+                <span class="photos-gallery-date">2026</span>
+                <h3>Événements spéciaux</h3>
+                <p>Retrouvez les images de nos événements particuliers.</p>
+                <button type="button" class="photos-gallery-btn gallery-open" data-gallery="special-2026">
+                  Voir la galerie <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- ANNÉE 2025 -->
+        <div class="photo-year" data-year="2025">
+          <div class="photo-year-heading">
+            <span class="section-badge-sub">Archives</span>
+            <h2>2025</h2>
+          </div>
+
+          <div class="photos-gallery-grid">
+            <article class="photos-gallery-card" data-category="culte">
+              <div class="photos-gallery-media">
+                <img src="../../images/02.jpg" alt="Cultes et célébrations en 2025" loading="lazy">
+                <span class="photos-gallery-badge"><i class="fa-solid fa-images"></i> Cultes</span>
+              </div>
+              <div class="photos-gallery-body">
+                <span class="photos-gallery-date">2025</span>
+                <h3>Cultes &amp; célébrations</h3>
+                <p>Archives photographiques de nos cultes.</p>
+                <button type="button" class="photos-gallery-btn gallery-open" data-gallery="culte-2025">
+                  Voir la galerie <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- MESSAGE SI AUCUNE GALERIE -->
+        <div id="noPhotoResult" class="no-photo-result" hidden>
+          <i class="fa-solid fa-images"></i>
+          <h3>Aucune galerie trouvée</h3>
+          <p>Aucune galerie ne correspond aux filtres sélectionnés.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section media-cta-section">
+      <div class="container">
+        <div class="media-cta-box">
+          <div>
+            <span class="section-badge-sub">Multimédia</span>
+            <h2>Découvrez également nos <span>vidéos</span></h2>
+            <p>
+              Retrouvez nos prédications, enseignements, cultes et directs dans notre vidéothèque.
+            </p>
+          </div>
+          <a href="videos.html" class="btn btn-gold">
+            Voir les vidéos <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="../../images/logo.jpg" alt="Logo">
+          <div>
+            <h4>La Synagogue de la Réconciliation</h4>
+            <span>Jésus-Christ parmi les Nations</span>
+          </div>
+        </div>
+        <p>Une station de grâce et de vérité établie pour élever les nations dans la crainte de Dieu et l'amour fraternel.</p>
+      </div>
+
+      <div class="footer-links-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="../../Index.html">Accueil</a></li>
+          <li><a href="../a-propos.html">L'Église</a></li>
+          <li><a href="../programme.html">Programmes</a></li>
+          <li><a href="index.html">Multimédia</a></li>
+          <li><a href="../pour-vous.html">Pour vous</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social-col">
+        <h5>Restons Connectés</h5>
+        <p>Suivez nos diffusions et actualités mondiales :</p>
+        <div class="footer-social-icons">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p>&copy; <span id="currentYear">2026</span> La Synagogue de la Réconciliation. Tous droits réservés.</p>
+        <p class="design-credit">Plateforme PWA Internationale</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NAVIGATION MOBILE BASSE (4 ONGLETS) -->
+  <nav class="bottom-nav" aria-label="Navigation mobile">
+    <a href="../../Index.html" class="bottom-nav-item">
+      <i class="fa-solid fa-house-chimney"></i>
+      <span>Accueil</span>
+    </a>
+    <a href="../pour-vous.html" class="bottom-nav-item">
+      <i class="fa-solid fa-heart"></i>
+      <span>Pour vous</span>
+    </a>
+    <a href="../programme.html" class="bottom-nav-item">
+      <i class="fa-solid fa-calendar-check"></i>
+      <span>Programme</span>
+    </a>
+    <a href="../contact.html" class="bottom-nav-item">
+      <i class="fa-solid fa-envelope"></i>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <!-- MODAL LIGHTBOX GALERIE (CHARTE BLEU / OR) -->
+  <div id="galleryModal" class="photo-modal" role="dialog" aria-modal="true" aria-labelledby="modalGalleryTitle" hidden>
+    <div id="photoModalBackdrop" class="photo-modal-backdrop"></div>
+
+    <div class="photo-modal-dialog">
+      <div class="photo-modal-header">
+        <div class="photo-modal-meta">
+          <span id="modalGalleryBadge" class="photo-modal-badge">Galerie</span>
+          <h3 id="modalGalleryTitle">Titre de la galerie</h3>
+        </div>
+        <button type="button" id="closePhotoModal" class="photo-modal-close" aria-label="Fermer la galerie">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="photo-modal-stage">
+        <button type="button" id="prevPhotoBtn" class="photo-modal-nav prev" aria-label="Photo précédente">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <figure class="photo-modal-figure">
+          <img id="modalPhotoImg" src="../../images/01.jpg" alt="">
+          <figcaption id="modalPhotoCaption" class="photo-modal-caption"></figcaption>
+        </figure>
+
+        <button type="button" id="nextPhotoBtn" class="photo-modal-nav next" aria-label="Photo suivante">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="photo-modal-footer">
+        <div id="modalPhotoCounter" class="photo-modal-counter">1 / 1</div>
+        <div id="modalPhotoThumbs" class="photo-modal-thumbs" aria-label="Aperçus de la galerie"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/bot.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const year = document.getElementById("currentYear");
+      if (year) {
+        year.textContent = new Date().getFullYear();
+      }
+
+      const yearFilter = document.getElementById("photoYear");
+      const categoryFilter = document.getElementById("photoCategory");
+      const resetButton = document.getElementById("resetPhotoFilters");
+      const galleries = [...document.querySelectorAll(".photos-gallery-card")];
+      const years = [...document.querySelectorAll(".photo-year")];
+      const noResult = document.getElementById("noPhotoResult");
+
+      function filterPhotos() {
+        const selectedYear = yearFilter.value;
+        const selectedCategory = categoryFilter.value;
+        let visibleCount = 0;
+
+        galleries.forEach(gallery => {
+          const galleryYear = gallery.closest(".photo-year")?.dataset.year;
+          const galleryCategory = gallery.dataset.category;
+
+          const yearMatches = selectedYear === "all" || selectedYear === galleryYear;
+          const categoryMatches = selectedCategory === "all" || selectedCategory === galleryCategory;
+
+          const visible = yearMatches && categoryMatches;
+          gallery.hidden = !visible;
+
+          if (visible) {
+            visibleCount++;
+          }
+        });
+
+        years.forEach(yearSection => {
+          const visibleGalleries = yearSection.querySelectorAll(".photos-gallery-card:not([hidden])");
+          yearSection.hidden = visibleGalleries.length === 0;
+        });
+
+        if (noResult) {
+          noResult.hidden = visibleCount !== 0;
+        }
+      }
+
+      if (yearFilter) {
+        yearFilter.addEventListener("change", filterPhotos);
+      }
+
+      if (categoryFilter) {
+        categoryFilter.addEventListener("change", filterPhotos);
+      }
+
+      if (resetButton) {
+        resetButton.addEventListener("click", () => {
+          yearFilter.value = "all";
+          categoryFilter.value = "all";
+          filterPhotos();
+        });
+      }
+
+      /* MODAL LIGHTBOX GALERIE — CHARTE BLEU / OR */
+      const galleriesData = {
+        "culte-2026": {
+          title: "Moments de culte — 2026",
+          badge: "Cultes · 2026",
+          photos: [
+            { src: "../../images/01.jpg", caption: "Temps de louange et de communion fraternelle — 2026" },
+            { src: "../../images/02.jpg", caption: "Célébration et partage de la Parole — 2026" }
+          ]
+        },
+        "jeunes-2026": {
+          title: "Activités des jeunes — 2026",
+          badge: "Jeunesse · 2026",
+          photos: [
+            { src: "../../images/02.jpg", caption: "Rencontre et dynamique de la Jeunesse Globale — 2026" },
+            { src: "../../images/01.jpg", caption: "Temps d'échange et d'édification — 2026" }
+          ]
+        },
+        "special-2026": {
+          title: "Événements spéciaux — 2026",
+          badge: "Spécial · 2026",
+          photos: [
+            { src: "../../images/01.jpg", caption: "Rassemblement spécial de la communauté — 2026" },
+            { src: "../../images/02.jpg", caption: "Moment fort et célébration — 2026" }
+          ]
+        },
+        "culte-2025": {
+          title: "Cultes & célébrations — 2025",
+          badge: "Archives · 2025",
+          photos: [
+            { src: "../../images/02.jpg", caption: "Archives photographiques des cultes — 2025" },
+            { src: "../../images/01.jpg", caption: "Moments de recueillement et de louange — 2025" }
+          ]
+        }
+      };
+
+      const modal = document.getElementById("galleryModal");
+      const backdrop = document.getElementById("photoModalBackdrop");
+      const closeModalBtn = document.getElementById("closePhotoModal");
+      const prevBtn = document.getElementById("prevPhotoBtn");
+      const nextBtn = document.getElementById("nextPhotoBtn");
+      const modalBadge = document.getElementById("modalGalleryBadge");
+      const modalTitle = document.getElementById("modalGalleryTitle");
+      const modalImg = document.getElementById("modalPhotoImg");
+      const modalCaption = document.getElementById("modalPhotoCaption");
+      const modalCounter = document.getElementById("modalPhotoCounter");
+      const modalThumbs = document.getElementById("modalPhotoThumbs");
+
+      let currentGalleryKey = null;
+      let currentIndex = 0;
+
+      function renderModalSlide() {
+        const gallery = galleriesData[currentGalleryKey];
+        if (!gallery || !gallery.photos.length) return;
+
+        const item = gallery.photos[currentIndex];
+        modalBadge.textContent = gallery.badge;
+        modalTitle.textContent = gallery.title;
+        modalImg.src = item.src;
+        modalImg.alt = item.caption;
+        modalCaption.textContent = item.caption;
+        modalCounter.textContent = `${currentIndex + 1} / ${gallery.photos.length}`;
+
+        modalThumbs.innerHTML = "";
+        gallery.photos.forEach((photo, idx) => {
+          const thumbBtn = document.createElement("button");
+          thumbBtn.type = "button";
+          thumbBtn.className = `photo-modal-thumb${idx === currentIndex ? " active" : ""}`;
+          thumbBtn.setAttribute("aria-label", `Photo ${idx + 1}`);
+          thumbBtn.innerHTML = `<img src="${photo.src}" alt="">`;
+          thumbBtn.addEventListener("click", () => {
+            currentIndex = idx;
+            renderModalSlide();
+          });
+          modalThumbs.appendChild(thumbBtn);
+        });
+      }
+
+      function openGalleryModal(galleryKey) {
+        if (!galleriesData[galleryKey]) return;
+        currentGalleryKey = galleryKey;
+        currentIndex = 0;
+        renderModalSlide();
+        modal.hidden = false;
+        requestAnimationFrame(() => modal.classList.add("open"));
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeGalleryModal() {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+        setTimeout(() => {
+          if (!modal.classList.contains("open")) {
+            modal.hidden = true;
+          }
+        }, 220);
+      }
+
+      function stepSlide(direction) {
+        const gallery = galleriesData[currentGalleryKey];
+        if (!gallery) return;
+        const total = gallery.photos.length;
+        currentIndex = (currentIndex + direction + total) % total;
+        renderModalSlide();
+      }
+
+      document.querySelectorAll(".gallery-open").forEach(button => {
+        button.addEventListener("click", () => {
+          openGalleryModal(button.dataset.gallery);
+        });
+      });
+
+      document.querySelectorAll(".photos-gallery-card").forEach(card => {
+        const mediaBox = card.querySelector(".photos-gallery-media");
+        const btn = card.querySelector(".gallery-open");
+        if (mediaBox && btn) {
+          mediaBox.style.cursor = "pointer";
+          mediaBox.addEventListener("click", () => openGalleryModal(btn.dataset.gallery));
+        }
+      });
+
+      closeModalBtn?.addEventListener("click", closeGalleryModal);
+      backdrop?.addEventListener("click", closeGalleryModal);
+      prevBtn?.addEventListener("click", () => stepSlide(-1));
+      nextBtn?.addEventListener("click", () => stepSlide(1));
+
+      document.addEventListener("keydown", event => {
+        if (!modal || modal.hidden) return;
+        if (event.key === "Escape") closeGalleryModal();
+        if (event.key === "ArrowLeft") stepSlide(-1);
+        if (event.key === "ArrowRight") stepSlide(1);
+      });
+    });
+  </script>
+</body>
+</html>

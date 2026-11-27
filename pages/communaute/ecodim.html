@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvrez le département Ecodim de La Synagogue de la Réconciliation de Jésus-Christ parmi les Nations.">
+  <title>Ecodim | Communauté — La Synagogue de la Réconciliation</title>
+
+  <link rel="manifest" href="../../manifest.json">
+  <meta name="theme-color" content="#001638">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/communaute.css">
+  <link rel="stylesheet" href="../../css/ecodim.css">
+  <link rel="stylesheet" href="../../css/bot2.css">
+</head>
+<body data-page="ecodim">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="../../Index.html" class="logo" aria-label="Accueil">
+        <img src="../../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <div class="logo-text">
+          <span class="logo-title">La Synagogue</span>
+          <span class="logo-subtitle">Des Nations</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="../../Index.html" class="nav-link">Accueil</a>
+        <a href="../a-propos.html" class="nav-link">L'Église</a>
+        <a href="../programme.html" class="nav-link">Programmes</a>
+
+        <div class="dropdown-desktop">
+          <a href="index.html" class="nav-link dropdown-toggle active">
+            Communauté <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="louange.html"><i class="fa-solid fa-music"></i> Louange</a>
+            <a href="jeunes.html"><i class="fa-solid fa-user-graduate"></i> Jeunesse</a>
+            <a href="intercession.html"><i class="fa-solid fa-hands-praying"></i> Intercession</a>
+            <a href="ecodim.html"><i class="fa-solid fa-child-reaching"></i> Ecodim</a>
+            <a href="securite-accueil.html"><i class="fa-solid fa-shield-heart"></i> Sécurité &amp; Accueil</a>
+            <a href="audiovisuel.html"><i class="fa-solid fa-video"></i> Audiovisuel</a>
+          </div>
+        </div>
+
+        <a href="../multimedia/index.html" class="nav-link">Médias</a>
+        <a href="../pour-vous.html" class="nav-link">Pour vous</a>
+        <a href="../contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="../multimedia/direct.html" class="live-badge-btn" title="Suivre le culte en direct">
+          <span class="live-pulse"></span>
+          <span>LIVE</span>
+        </a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Changer de thème">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sideMenu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU MOBILE -->
+  <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
+  <aside id="sideMenu" class="side-menu" aria-hidden="true">
+    <div class="side-menu-header">
+      <div class="drawer-logo">
+        <img src="../../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <span>La Synagogue de la Réconciliation</span>
+      </div>
+      <button id="closeMenu" class="close-menu" type="button" aria-label="Fermer le menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" aria-label="Menu mobile">
+      <a href="../a-propos.html"><i class="fa-solid fa-church"></i><span>L'Église &amp; Vision</span></a>
+
+      <button id="multimediaToggle" class="community-toggle" type="button" aria-expanded="false" aria-controls="multimediaSubmenu">
+        <span><i class="fa-solid fa-photo-film"></i>Multimédia</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="multimediaSubmenu" class="community-submenu">
+        <a href="../multimedia/index.html"><i class="fa-solid fa-photo-film"></i>Accueil multimédia</a>
+        <a href="../multimedia/direct.html"><i class="fa-solid fa-tower-broadcast"></i>Direct</a>
+        <a href="../multimedia/photos.html"><i class="fa-solid fa-images"></i>Photos</a>
+        <a href="../multimedia/videos.html"><i class="fa-solid fa-video"></i>Vidéos</a>
+        <a href="../multimedia/documents.html"><i class="fa-solid fa-file-pdf"></i>Documents</a>
+      </div>
+
+      <button id="communityToggle" class="community-toggle open" type="button" aria-expanded="true" aria-controls="communitySubmenu">
+        <span><i class="fa-solid fa-globe"></i>Départements &amp; Œuvres</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="communitySubmenu" class="community-submenu open">
+        <a href="index.html"><i class="fa-solid fa-users"></i>Toutes les communautés</a>
+        <a href="louange.html"><i class="fa-solid fa-music"></i>Louange</a>
+        <a href="jeunes.html"><i class="fa-solid fa-user-graduate"></i>Jeunesse Globale</a>
+        <a href="intercession.html"><i class="fa-solid fa-hands-praying"></i>Intercession</a>
+        <a href="ecodim.html" class="active" aria-current="page"><i class="fa-solid fa-child-reaching"></i>Ecodim</a>
+        <a href="securite-accueil.html"><i class="fa-solid fa-shield-heart"></i>Sécurité &amp; Accueil</a>
+        <a href="audiovisuel.html"><i class="fa-solid fa-video"></i>Audiovisuel</a>
+      </div>
+
+      <button id="ayloSidebarToggle" class="community-toggle aylo-sidebar-toggle" type="button" role="switch" aria-checked="true" aria-label="Activer ou désactiver Aylo">
+        <span><i class="fa-solid fa-robot"></i>Assistant Aylo</span>
+        <span id="ayloSidebarStatus" class="aylo-toggle-state">Activé</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+    <!-- HERO -->
+    <section class="com-hero" style="background-image: url('../../images/01.jpg');">
+      <div class="com-hero-overlay"></div>
+      <div class="container com-hero-content">
+        <span class="section-badge-sub">Département</span>
+        <h1><span>Ecodim</span> &amp; Enfance</h1>
+        <p>
+          Accompagner les enfants dans la découverte de Dieu, de sa Parole et des valeurs chrétiennes.
+        </p>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="section com-section">
+      <div class="container">
+        <div class="com-two-col">
+          <div class="com-text-block">
+            <span class="section-badge-sub">Notre Mission</span>
+            <h2>Semer la Parole de Dieu dans le cœur des <span>enfants</span></h2>
+            <p>
+              L'Ecodim accompagne les enfants dans leur développement spirituel en leur permettant de découvrir la Bible, de développer leur relation avec Dieu et de grandir dans un environnement fondé sur l'amour et la foi.
+            </p>
+            <p>
+              Chaque rencontre est pensée pour encourager l'éveil spirituel, l'écoute et l'épanouissement de chaque enfant dans un cadre bienveillant et structuré.
+            </p>
+          </div>
+
+          <div class="com-side-stack">
+            <div class="com-photo-frame">
+              <img src="../../images/02.jpg" alt="Accompagnement des enfants à l'Ecodim" loading="lazy">
+            </div>
+
+            <div class="com-highlight-card">
+              <div class="com-icon-badge">
+                <i class="fa-solid fa-child-reaching"></i>
+              </div>
+              <div>
+                <h3>« Instruis l'enfant selon la voie qu'il doit suivre. »</h3>
+                <p>Proverbes 22:6</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITÉS -->
+    <section class="section com-section responsables-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge-sub">Nos Activités</span>
+          <h2>Grandir dans la foi dès le plus <span>jeune âge</span></h2>
+          <p>
+            À travers différentes activités adaptées aux enfants, l'Ecodim crée un cadre favorable à l'apprentissage, à la communion et à la croissance spirituelle.
+          </p>
+        </div>
+
+        <div class="com-pillars-grid">
+          <article class="com-pillar-card">
+            <div class="com-pillar-media">
+              <img src="../../images/01.jpg" alt="Enseignement biblique pour enfants" loading="lazy">
+            </div>
+            <div class="com-pillar-body">
+              <div class="com-pillar-icon"><i class="fa-solid fa-book-bible"></i></div>
+              <h3>Enseignement biblique</h3>
+              <p>
+                Faire découvrir aux enfants les récits bibliques et les principes de la Parole de Dieu d'une manière adaptée à leur âge.
+              </p>
+            </div>
+          </article>
+
+          <article class="com-pillar-card">
+            <div class="com-pillar-media">
+              <img src="../../images/02.jpg" alt="Apprentissage de la prière pour enfants" loading="lazy">
+            </div>
+            <div class="com-pillar-body">
+              <div class="com-pillar-icon"><i class="fa-solid fa-hands-praying"></i></div>
+              <h3>Prière</h3>
+              <p>
+                Apprendre aux enfants à prier, à parler avec Dieu et à développer progressivement une vie de prière.
+              </p>
+            </div>
+          </article>
+
+          <article class="com-pillar-card">
+            <div class="com-pillar-media">
+              <img src="../../images/01.jpg" alt="Louange et adoration des enfants" loading="lazy">
+            </div>
+            <div class="com-pillar-body">
+              <div class="com-pillar-icon"><i class="fa-solid fa-music"></i></div>
+              <h3>Louange et adoration</h3>
+              <p>
+                Permettre aux enfants d'exprimer leur joie et leur reconnaissance envers Dieu à travers les chants et l'adoration.
+              </p>
+            </div>
+          </article>
+
+          <article class="com-pillar-card">
+            <div class="com-pillar-media">
+              <img src="../../images/02.jpg" alt="Jeux éducatifs à l'Ecodim" loading="lazy">
+            </div>
+            <div class="com-pillar-body">
+              <div class="com-pillar-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+              <h3>Jeux éducatifs</h3>
+              <p>
+                Utiliser des activités ludiques pour transmettre les valeurs bibliques tout en favorisant la joie et la participation.
+              </p>
+            </div>
+          </article>
+
+          <article class="com-pillar-card">
+            <div class="com-pillar-media">
+              <img src="../../images/01.jpg" alt="Vie fraternelle des enfants" loading="lazy">
+            </div>
+            <div class="com-pillar-body">
+              <div class="com-pillar-icon"><i class="fa-solid fa-people-group"></i></div>
+              <h3>Vie fraternelle</h3>
+              <p>
+                Encourager les enfants à développer des relations fondées sur le respect, l'amour, l'entraide et le partage.
+              </p>
+            </div>
+          </article>
+
+          <article class="com-pillar-card">
+            <div class="com-pillar-media">
+              <img src="../../images/02.jpg" alt="Éveil spirituel des enfants" loading="lazy">
+            </div>
+            <div class="com-pillar-body">
+              <div class="com-pillar-icon"><i class="fa-solid fa-seedling"></i></div>
+              <h3>Éveil spirituel</h3>
+              <p>
+                Aider chaque enfant à découvrir sa valeur, ses dons et l'importance de sa relation personnelle avec Dieu.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALEURS -->
+    <section class="section com-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge-sub">Nos Valeurs</span>
+          <h2>Un environnement pour grandir et <span>s'épanouir</span></h2>
+        </div>
+
+        <div class="eco-values-grid">
+          <article class="eco-value-card">
+            <div class="eco-value-icon"><i class="fa-solid fa-heart"></i></div>
+            <h3>Amour</h3>
+            <p>Accueillir chaque enfant avec bienveillance, respect et affection.</p>
+          </article>
+
+          <article class="eco-value-card">
+            <div class="eco-value-icon"><i class="fa-solid fa-cross"></i></div>
+            <h3>Foi</h3>
+            <p>Transmettre les fondements de la foi chrétienne et encourager une relation personnelle avec Dieu.</p>
+          </article>
+
+          <article class="eco-value-card">
+            <div class="eco-value-icon"><i class="fa-solid fa-handshake"></i></div>
+            <h3>Respect</h3>
+            <p>Apprendre aux enfants à respecter Dieu, les autres et eux-mêmes.</p>
+          </article>
+
+          <article class="eco-value-card">
+            <div class="eco-value-icon"><i class="fa-solid fa-face-smile"></i></div>
+            <h3>Joie</h3>
+            <p>Faire de l'apprentissage de la foi une expérience joyeuse, vivante et enrichissante.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section com-cta-section">
+      <div class="container">
+        <div class="com-cta-box">
+          <div>
+            <span class="section-badge-sub">Ecodim</span>
+            <h2>Construisons ensemble l'avenir de nos <span>enfants</span></h2>
+            <p>
+              Vous souhaitez en savoir davantage sur l'Ecodim ou contribuer à l'accompagnement des enfants ?
+            </p>
+          </div>
+          <a href="../contact.html?sujet=ecodim" class="btn btn-gold">
+            Nous contacter <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="../../images/logo.jpg" alt="Logo">
+          <div>
+            <h4>La Synagogue de la Réconciliation</h4>
+            <span>Jésus-Christ parmi les Nations</span>
+          </div>
+        </div>
+        <p>Une station de grâce et de vérité établie pour élever les nations dans la crainte de Dieu et l'amour fraternel.</p>
+      </div>
+
+      <div class="footer-links-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="../../Index.html">Accueil</a></li>
+          <li><a href="../a-propos.html">L'Église</a></li>
+          <li><a href="../programme.html">Programmes</a></li>
+          <li><a href="../multimedia/index.html">Multimédia</a></li>
+          <li><a href="../pour-vous.html">Pour vous</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social-col">
+        <h5>Restons Connectés</h5>
+        <p>Suivez nos diffusions et actualités mondiales :</p>
+        <div class="footer-social-icons">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p>&copy; 2026 La Synagogue de la Réconciliation. Tous droits réservés.</p>
+        <p class="design-credit">Plateforme PWA Internationale</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NAVIGATION MOBILE BASSE (4 ONGLETS) -->
+  <nav class="bottom-nav" aria-label="Navigation mobile">
+    <a href="../../Index.html" class="bottom-nav-item">
+      <i class="fa-solid fa-house-chimney"></i>
+      <span>Accueil</span>
+    </a>
+    <a href="../pour-vous.html" class="bottom-nav-item">
+      <i class="fa-solid fa-heart"></i>
+      <span>Pour vous</span>
+    </a>
+    <a href="../programme.html" class="bottom-nav-item">
+      <i class="fa-solid fa-calendar-check"></i>
+      <span>Programme</span>
+    </a>
+    <a href="../contact.html" class="bottom-nav-item">
+      <i class="fa-solid fa-envelope"></i>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/bot.js" defer></script>
+</body>
+</html>

@@ -50,11 +50,12 @@
         </div>
 
         <a href="pages/multimedia/index.html" class="nav-link">Médias</a>
+        <a href="pages/pour-vous.html" class="nav-link">Pour vous</a>
         <a href="pages/contact.html" class="nav-link">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a href="pages/multimedia/videos.html#direct" class="live-badge-btn" title="Suivre le culte en direct">
+        <a href="pages/multimedia/direct.html" class="live-badge-btn" title="Suivre le culte en direct">
           <span class="live-pulse"></span>
           <span>LIVE</span>
         </a>
@@ -68,13 +69,13 @@
     </div>
   </header>
 
-  <!-- MENU MOBILE -->
+    <!-- MENU MOBILE -->
   <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
   <aside id="sideMenu" class="side-menu" aria-hidden="true">
     <div class="side-menu-header">
       <div class="drawer-logo">
-        <img src="images/logo.jpg" alt="Logo">
-        <span>Synagogue Internationale</span>
+        <img src="images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <span>La Synagogue de la Réconciliation</span>
       </div>
       <button id="closeMenu" class="close-menu" type="button" aria-label="Fermer le menu">
         <i class="fa-solid fa-xmark"></i>
@@ -82,12 +83,21 @@
     </div>
 
     <nav class="mobile-menu" aria-label="Menu mobile">
-      <a href="index.html"><i class="fa-solid fa-house-chimney"></i><span>Accueil</span></a>
       <a href="pages/a-propos.html"><i class="fa-solid fa-church"></i><span>L'Église &amp; Vision</span></a>
-      <a href="pages/programme.html"><i class="fa-solid fa-calendar-check"></i><span>Programmes &amp; Cultes</span></a>
-      <a href="pages/multimedia/index.html"><i class="fa-solid fa-tv"></i><span>Direct &amp; Enseignements</span></a>
 
-      <button id="communityToggle" class="community-toggle" type="button" aria-expanded="false">
+      <button id="multimediaToggle" class="community-toggle" type="button" aria-expanded="false" aria-controls="multimediaSubmenu">
+        <span><i class="fa-solid fa-photo-film"></i>Multimédia</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="multimediaSubmenu" class="community-submenu">
+        <a href="pages/multimedia/index.html"><i class="fa-solid fa-photo-film"></i>Accueil multimédia</a>
+        <a href="pages/multimedia/direct.html"><i class="fa-solid fa-tower-broadcast"></i>Direct</a>
+        <a href="pages/multimedia/photos.html"><i class="fa-solid fa-images"></i>Photos</a>
+        <a href="pages/multimedia/videos.html"><i class="fa-solid fa-video"></i>Vidéos</a>
+        <a href="pages/multimedia/documents.html"><i class="fa-solid fa-file-pdf"></i>Documents</a>
+      </div>
+
+      <button id="communityToggle" class="community-toggle" type="button" aria-expanded="false" aria-controls="communitySubmenu">
         <span><i class="fa-solid fa-globe"></i>Départements &amp; Œuvres</span>
         <i class="fa-solid fa-chevron-down"></i>
       </button>
@@ -101,28 +111,38 @@
         <a href="pages/communaute/audiovisuel.html"><i class="fa-solid fa-video"></i>Audiovisuel</a>
       </div>
 
-      <a href="pages/contact.html"><i class="fa-solid fa-paper-plane"></i><span>Nous Écrire / Prière</span></a>
-    </nav>
-
-    <div class="drawer-footer-actions">
-      <button id="drawerThemeToggle" type="button">
-        <i class="fa-solid fa-moon"></i>
-        <span>Mode sombre</span>
+      <button id="ayloSidebarToggle" class="community-toggle aylo-sidebar-toggle" type="button" role="switch" aria-checked="true" aria-label="Activer ou désactiver Aylo">
+        <span><i class="fa-solid fa-robot"></i>Assistant Aylo</span>
+        <span id="ayloSidebarStatus" class="aylo-toggle-state">Activé</span>
       </button>
-    </div>
+    </nav>
+  </aside>
+
+      <button id="ayloSidebarToggle" class="community-toggle aylo-sidebar-toggle" type="button" role="switch" aria-checked="true" aria-label="Activer ou désactiver Aylo">
+        <span><i class="fa-solid fa-robot"></i>Assistant Aylo</span>
+        <span id="ayloSidebarStatus" class="aylo-toggle-state">Activé</span>
+      </button>
+    </nav>
   </aside>
 
   <main>
     <!-- HERO -->
     <section id="accueil" class="hero-international">
       <div class="hero-background">
-        <div class="hero-slide active" style="background-image: url('images/01.jpg');"></div>
-        <div class="hero-slide" style="background-image: url('images/02.jpg');"></div>
-        <div class="hero-slide" style="background-image: url('images/03.jpg');"></div>
-        <div class="hero-slide" style="background-image: url('images/04.jpg');"></div>
-        <div class="hero-slide" style="background-image: url('images/05.jpg');"></div>
+        <div class="hero-slide active" style="background-image: url('images/01.jpg'); background-position: center 20%;"></div>
+        <div class="hero-slide" style="background-image: url('images/02.jpg'); background-position: center 20%;"></div>
+        <div class="hero-slide" style="background-image: url('images/03.jpg'); background-position: center 25%;"></div>
+        <div class="hero-slide" style="background-image: url('images/04.jpg'); background-position: center 15%;"></div>
+        <div class="hero-slide" style="background-image: url('images/05.jpg'); background-position: center 20%;"></div>
       </div>
       <div class="hero-overlay"></div>
+
+      <button type="button" class="hero-arrow hero-arrow-prev" data-dir="-1" aria-label="Image précédente">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button type="button" class="hero-arrow hero-arrow-next" data-dir="1" aria-label="Image suivante">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
 
       <div class="container hero-container-content">
         <div class="hero-badge">
@@ -133,33 +153,16 @@
         <h1>La Synagogue de la Réconciliation <span>de Jésus-Christ parmi les Nations</span></h1>
 
         <p class="hero-subtitle">
-          Une arche de salut, de guérison et de délivrance établie pour impacter les peuples, propager l'Évangile et préparer les cœurs au retour du Seigneur.
+          Une arche de salut, de guérison et de délivrance établie pour impacter les peuples et propager l'Évangile.
         </p>
 
         <div class="hero-actions">
-          <a href="pages/multimedia/videos.html#direct" class="btn btn-gold">
+          <a href="pages/multimedia/direct.html" class="btn btn-gold">
             <i class="fa-solid fa-play"></i> Rejoindre le Culte Live
           </a>
           <a href="pages/a-propos.html" class="btn btn-glass">
             Découvrir la Vision <i class="fa-solid fa-arrow-right-long"></i>
           </a>
-        </div>
-
-        <div class="hero-stats-banner">
-          <div class="stat-item">
-            <i class="fa-solid fa-broadcast-tower"></i>
-            <div>
-              <strong>Diffusion 24/7</strong>
-              <span>Parole &amp; Louange</span>
-            </div>
-          </div>
-          <div class="stat-item">
-            <i class="fa-solid fa-hands-holding-child"></i>
-            <div>
-              <strong>Communauté Active</strong>
-              <span>Famille Globale</span>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -172,59 +175,22 @@
       </div>
     </section>
 
-    <!-- POUR VOUS -->
-    <section class="section pour-vous-section">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-badge-sub">Espace Visiteurs &amp; Fidèles</span>
-          <h2>Pour <span>Vous</span></h2>
-          <p>Faites vos premiers pas dans notre communauté ou renouvelez votre engagement spirituel en quelques clics.</p>
+    <!-- BANDEAU DIFFUSION & COMMUNAUTÉ -->
+    <section class="hero-highlight-strip" aria-label="Informations clés">
+      <div class="container hero-stats-banner">
+        <div class="stat-item">
+          <i class="fa-solid fa-broadcast-tower"></i>
+          <div>
+            <strong>Diffusion 24/7</strong>
+            <span>Parole &amp; Louange</span>
+          </div>
         </div>
-
-        <div class="interactive-cards-grid">
-          <a href="pages/contact.html" class="interactive-card">
-            <div class="ic-image" style="background-image: url('images/01.jpg');"></div>
-            <div class="ic-content">
-              <div class="ic-icon"><i class="fa-solid fa-hands-praying"></i></div>
-              <div>
-                <h3>Prière du salut</h3>
-                <p>Je désire faire la prière du salut et donner ma vie à Christ.</p>
-              </div>
-            </div>
-          </a>
-
-          <a href="pages/communaute/index.html" class="interactive-card">
-            <div class="ic-image" style="background-image: url('images/02.jpg');"></div>
-            <div class="ic-content">
-              <div class="ic-icon"><i class="fa-solid fa-user-group"></i></div>
-              <div>
-                <h3>Intégrer la famille</h3>
-                <p>Je désire m'ancrer et m'engager au sein de l'église.</p>
-              </div>
-            </div>
-          </a>
-
-          <a href="pages/contact.html" class="interactive-card">
-            <div class="ic-image" style="background-image: url('images/03.jpg');"></div>
-            <div class="ic-content">
-              <div class="ic-icon"><i class="fa-solid fa-heart-pulse"></i></div>
-              <div>
-                <h3>Besoin de prière</h3>
-                <p>Confiez-nous vos sujets de prière et d'intercession.</p>
-              </div>
-            </div>
-          </a>
-
-          <a href="pages/communaute/index.html" class="interactive-card">
-            <div class="ic-image" style="background-image: url('images/04.jpg');"></div>
-            <div class="ic-content">
-              <div class="ic-icon"><i class="fa-solid fa-handshake-angle"></i></div>
-              <div>
-                <h3>Servir dans un département</h3>
-                <p>Mettez vos dons et talents au service de l'œuvre.</p>
-              </div>
-            </div>
-          </a>
+        <div class="stat-item">
+          <i class="fa-solid fa-hands-holding-child"></i>
+          <div>
+            <strong>Communauté Active</strong>
+            <span>Famille Globale</span>
+          </div>
         </div>
       </div>
     </section>
@@ -309,6 +275,24 @@
               <span>Propager l'Évangile visuellement</span>
             </div>
           </a>
+
+          <a href="pages/communaute/ecodim.html" class="communaute-banner-card" style="background-image: url('images/05.jpg');">
+            <div class="cb-overlay"></div>
+            <div class="cb-content">
+              <i class="fa-solid fa-child-reaching"></i>
+              <h3>Ecodim</h3>
+              <span>Conduire les enfants à Christ</span>
+            </div>
+          </a>
+
+          <a href="pages/communaute/securite-accueil.html" class="communaute-banner-card" style="background-image: url('images/01.jpg');">
+            <div class="cb-overlay"></div>
+            <div class="cb-content">
+              <i class="fa-solid fa-shield-heart"></i>
+              <h3>Sécurité &amp; Accueil</h3>
+              <span>Servir avec ordre et amour</span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -334,6 +318,7 @@
           <li><a href="pages/a-propos.html">À propos</a></li>
           <li><a href="pages/programme.html">Programmes</a></li>
           <li><a href="pages/multimedia/index.html">Multimédia</a></li>
+          <li><a href="pages/pour-vous.html">Pour vous</a></li>
           <li><a href="pages/contact.html">Contact</a></li>
         </ul>
       </div>
@@ -358,23 +343,19 @@
     </div>
   </footer>
 
-  <!-- NAVIGATION MOBILE BASSE -->
+  <!-- NAVIGATION MOBILE BASSE (4 ONGLETS) -->
   <nav class="bottom-nav" aria-label="Navigation mobile">
     <a href="index.html" class="bottom-nav-item active">
       <i class="fa-solid fa-house-chimney"></i>
       <span>Accueil</span>
     </a>
-    <a href="pages/a-propos.html" class="bottom-nav-item">
-      <i class="fa-solid fa-church"></i>
-      <span>L'Église</span>
+    <a href="pages/pour-vous.html" class="bottom-nav-item">
+      <i class="fa-solid fa-heart"></i>
+      <span>Pour vous</span>
     </a>
     <a href="pages/programme.html" class="bottom-nav-item">
       <i class="fa-solid fa-calendar-check"></i>
       <span>Programme</span>
-    </a>
-    <a href="pages/multimedia/videos.html#direct" class="bottom-nav-item bottom-nav-live">
-      <i class="fa-solid fa-broadcast-tower"></i>
-      <span>LIVE</span>
     </a>
     <a href="pages/contact.html" class="bottom-nav-item">
       <i class="fa-solid fa-envelope"></i>

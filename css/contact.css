@@ -1,0 +1,298 @@
+/* =========================================================
+   PAGE CONTACT — STYLE DÉDIÉ (CHARTES BLEU & OR)
+========================================================= */
+
+.contact-hero {
+  position: relative;
+  min-height: clamp(290px, 40vh, 380px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  background-size: cover;
+  background-position: center 20%;
+  background-repeat: no-repeat;
+  padding-top: calc(var(--header-height) + 24px);
+  padding-bottom: 44px;
+  overflow: hidden;
+}
+
+.contact-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 15, 41, .55) 0%,
+    rgba(0, 15, 41, .78) 60%,
+    rgba(0, 8, 24, .9) 100%
+  );
+}
+
+.contact-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+
+.contact-hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 4.8vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.contact-hero h1 span {
+  color: var(--gold-light);
+}
+
+.contact-hero p {
+  font-size: clamp(.95rem, 1.6vw, 1.1rem);
+  color: rgba(255, 255, 255, .9);
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.contact-section {
+  padding: 80px 0;
+}
+
+/* ---------- Disposition deux colonnes ---------- */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.contact-info h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.8rem, 3.4vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.contact-info h2 span {
+  color: var(--blue-light);
+}
+
+.contact-info > p {
+  color: var(--text-light);
+  font-size: .96rem;
+  margin-bottom: 22px;
+}
+
+.contact-photo-frame {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  aspect-ratio: 16 / 9;
+  margin-bottom: 24px;
+  background: var(--blue-dark);
+}
+
+.contact-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.contact-items {
+  display: grid;
+  gap: 14px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
+}
+
+.contact-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(212, 175, 55, .45);
+}
+
+.contact-item-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(212, 175, 55, .14);
+  color: var(--gold);
+  font-size: 1.15rem;
+}
+
+.contact-item h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.contact-item p,
+.contact-item a {
+  color: var(--text-light);
+  font-size: .9rem;
+}
+
+.contact-item a:hover {
+  color: var(--blue-light);
+}
+
+/* ---------- Formulaire ---------- */
+.contact-form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow-card);
+}
+
+.contact-form-card h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.form-intro {
+  color: var(--text-light);
+  font-size: .92rem;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: .94rem;
+  transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--blue-light);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(0, 98, 227, .16);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.form-message {
+  margin-top: 14px;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--blue-light);
+  min-height: 1.2em;
+}
+
+/* ---------- Réseaux sociaux ---------- */
+.social-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.social-contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 26px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  color: var(--text);
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.social-contact-card i {
+  font-size: 1.5rem;
+  color: var(--gold);
+  transition: transform var(--transition);
+}
+
+.social-contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(212, 175, 55, .45);
+  color: var(--blue-light);
+}
+
+.social-contact-card:hover i {
+  transform: scale(1.1);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 950px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .social-contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .contact-section {
+    padding: 52px 0;
+  }
+
+  .contact-hero {
+    min-height: 250px;
+    padding-top: calc(var(--header-height) + 16px);
+    padding-bottom: 32px;
+  }
+
+  .contact-form-card {
+    padding: 22px 18px;
+  }
+}
+
+

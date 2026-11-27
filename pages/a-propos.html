@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvrez la vision, la mission et les valeurs de La Synagogue de la Réconciliation de Jésus-Christ parmi les Nations.">
+  <title>L'Église &amp; Vision — La Synagogue de la Réconciliation</title>
+
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#001638">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/a-propos.css">
+  <link rel="stylesheet" href="../css/bot2.css">
+</head>
+<body data-page="a-propos">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="../index.html" class="logo" aria-label="Accueil">
+        <img src="../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <div class="logo-text">
+          <span class="logo-title">La Synagogue</span>
+          <span class="logo-subtitle">Des Nations</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="../index.html" class="nav-link">Accueil</a>
+        <a href="a-propos.html" class="nav-link active">L'Église</a>
+        <a href="programme.html" class="nav-link">Programmes</a>
+
+        <div class="dropdown-desktop">
+          <a href="communaute/index.html" class="nav-link dropdown-toggle">
+            Communauté <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="communaute/louange.html"><i class="fa-solid fa-music"></i> Louange</a>
+            <a href="communaute/jeunes.html"><i class="fa-solid fa-user-graduate"></i> Jeunesse</a>
+            <a href="communaute/intercession.html"><i class="fa-solid fa-hands-praying"></i> Intercession</a>
+            <a href="communaute/ecodim.html"><i class="fa-solid fa-child-reaching"></i> Ecodim</a>
+            <a href="communaute/securite-accueil.html"><i class="fa-solid fa-shield-heart"></i> Sécurité &amp; Accueil</a>
+            <a href="communaute/audiovisuel.html"><i class="fa-solid fa-video"></i> Audiovisuel</a>
+          </div>
+        </div>
+
+        <a href="multimedia/index.html" class="nav-link">Médias</a>
+        <a href="pour-vous.html" class="nav-link">Pour vous</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="multimedia/direct.html" class="live-badge-btn" title="Suivre le culte en direct">
+          <span class="live-pulse"></span>
+          <span>LIVE</span>
+        </a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Changer de thème">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sideMenu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU MOBILE -->
+  <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
+  <aside id="sideMenu" class="side-menu" aria-hidden="true">
+    <div class="side-menu-header">
+      <div class="drawer-logo">
+        <img src="../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <span>La Synagogue de la Réconciliation</span>
+      </div>
+      <button id="closeMenu" class="close-menu" type="button" aria-label="Fermer le menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" aria-label="Menu mobile">
+      <a href="a-propos.html" class="active" aria-current="page"><i class="fa-solid fa-church"></i><span>L'Église &amp; Vision</span></a>
+
+      <button id="multimediaToggle" class="community-toggle" type="button" aria-expanded="false" aria-controls="multimediaSubmenu">
+        <span><i class="fa-solid fa-photo-film"></i>Multimédia</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="multimediaSubmenu" class="community-submenu">
+        <a href="multimedia/index.html"><i class="fa-solid fa-photo-film"></i>Accueil multimédia</a>
+        <a href="multimedia/direct.html"><i class="fa-solid fa-tower-broadcast"></i>Direct</a>
+        <a href="multimedia/photos.html"><i class="fa-solid fa-images"></i>Photos</a>
+        <a href="multimedia/videos.html"><i class="fa-solid fa-video"></i>Vidéos</a>
+        <a href="multimedia/documents.html"><i class="fa-solid fa-file-pdf"></i>Documents</a>
+      </div>
+
+      <button id="communityToggle" class="community-toggle" type="button" aria-expanded="false" aria-controls="communitySubmenu">
+        <span><i class="fa-solid fa-globe"></i>Départements &amp; Œuvres</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="communitySubmenu" class="community-submenu">
+        <a href="communaute/index.html"><i class="fa-solid fa-users"></i>Toutes les communautés</a>
+        <a href="communaute/louange.html"><i class="fa-solid fa-music"></i>Louange</a>
+        <a href="communaute/jeunes.html"><i class="fa-solid fa-user-graduate"></i>Jeunesse Globale</a>
+        <a href="communaute/intercession.html"><i class="fa-solid fa-hands-praying"></i>Intercession</a>
+        <a href="communaute/ecodim.html"><i class="fa-solid fa-child-reaching"></i>Ecodim</a>
+        <a href="communaute/securite-accueil.html"><i class="fa-solid fa-shield-heart"></i>Sécurité &amp; Accueil</a>
+        <a href="communaute/audiovisuel.html"><i class="fa-solid fa-video"></i>Audiovisuel</a>
+      </div>
+
+      <button id="ayloSidebarToggle" class="community-toggle aylo-sidebar-toggle" type="button" role="switch" aria-checked="true" aria-label="Activer ou désactiver Aylo">
+        <span><i class="fa-solid fa-robot"></i>Assistant Aylo</span>
+        <span id="ayloSidebarStatus" class="aylo-toggle-state">Activé</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- CONTENU -->
+  <main>
+    <!-- HERO DE PAGE -->
+    <section class="about-hero" style="background-image: url('../images/01.jpg');">
+      <div class="about-hero-overlay"></div>
+      <div class="container about-hero-content">
+        <span class="section-badge-sub">Notre Identité</span>
+        <h1>À propos de <span>nous</span></h1>
+        <p>
+          Une communauté réunie autour de Jésus-Christ, de la Parole de Dieu et de la réconciliation.
+        </p>
+      </div>
+    </section>
+
+    <!-- PRÉSENTATION -->
+    <section class="section about-section">
+      <div class="container">
+        <div class="about-two-col">
+          <div class="about-text-block">
+            <span class="section-badge-sub">Qui sommes-nous ?</span>
+            <h2>Une Église pour une génération <span>réconciliée</span></h2>
+            <p>
+              La Synagogue de la Réconciliation de Jésus-Christ parmi les Nations est une communauté chrétienne centrée sur Jésus-Christ et sur la Parole de Dieu.
+            </p>
+            <p>
+              Notre désir est de voir des hommes, des femmes, des jeunes et des enfants découvrir l'amour de Dieu, grandir dans leur foi et devenir à leur tour des instruments de réconciliation.
+            </p>
+            <p>
+              Notre communauté s'étend au-delà des frontières et rassemble des croyants partageant une même foi, une même espérance et une même vision.
+            </p>
+          </div>
+
+          <div class="about-side-stack">
+            <div class="about-photo-frame">
+              <img src="../images/02.jpg" alt="Rassemblement et louange à La Synagogue de la Réconciliation" loading="lazy">
+            </div>
+
+            <div class="about-highlight-card">
+              <div class="about-icon-badge">
+                <i class="fa-solid fa-cross"></i>
+              </div>
+              <div>
+                <h3>Jésus-Christ au centre</h3>
+                <p>
+                  Nous croyons que Jésus-Christ est le fondement de notre foi, de notre espérance et de notre engagement.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAROLE / RESPIRATION -->
+    <section class="about-quote-band">
+      <div class="container">
+        <blockquote class="about-quote-box">
+          <i class="fa-solid fa-quote-left"></i>
+          <p>
+            « Car Dieu était en Christ, réconciliant le monde avec lui-même. »
+          </p>
+          <span>2 Corinthiens 5:19</span>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- MISSION -->
+    <section class="section about-section responsables-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge-sub">Notre Mission</span>
+          <h2>Une mission fondée sur <span>trois piliers</span></h2>
+          <p>Chaque action et chaque rassemblement s'appuie sur ces fondements essentiels.</p>
+        </div>
+
+        <div class="about-pillars-grid">
+          <article class="about-pillar-card">
+            <div class="about-pillar-media" style="background-image: url('../images/03.jpg');"></div>
+            <div class="about-pillar-body">
+              <div class="about-pillar-icon">
+                <i class="fa-solid fa-cross"></i>
+              </div>
+              <h3>Jésus-Christ</h3>
+              <p>
+                Placer Jésus-Christ au centre de notre vie, de notre foi et de notre communauté.
+              </p>
+            </div>
+          </article>
+
+          <article class="about-pillar-card">
+            <div class="about-pillar-media" style="background-image: url('../images/04.jpg');"></div>
+            <div class="about-pillar-body">
+              <div class="about-pillar-icon">
+                <i class="fa-solid fa-book-bible"></i>
+              </div>
+              <h3>La Parole</h3>
+              <p>
+                Enseigner et vivre la Parole de Dieu afin que chacun puisse grandir spirituellement.
+              </p>
+            </div>
+          </article>
+
+          <article class="about-pillar-card">
+            <div class="about-pillar-media" style="background-image: url('../images/05.jpg');"></div>
+            <div class="about-pillar-body">
+              <div class="about-pillar-icon">
+                <i class="fa-solid fa-handshake-angle"></i>
+              </div>
+              <h3>La réconciliation</h3>
+              <p>
+                Être des ambassadeurs de réconciliation, d'amour, de paix et d'unité.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISION -->
+    <section class="section about-section">
+      <div class="container">
+        <div class="about-two-col about-vision-row">
+          <div class="about-side-stack">
+            <div class="about-photo-frame">
+              <img src="../images/03.jpg" alt="Rayonnement de la communauté parmi les nations" loading="lazy">
+            </div>
+
+            <div class="about-highlight-card about-vision-card">
+              <div class="about-icon-badge">
+                <i class="fa-solid fa-globe"></i>
+              </div>
+              <div>
+                <h3>Parmi les Nations</h3>
+                <p>
+                  Notre vision ne se limite pas à un lieu. Nous souhaitons construire une communauté connectée, capable de rassembler les croyants où qu'ils se trouvent dans le monde.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-text-block">
+            <span class="section-badge-sub">Notre Vision</span>
+            <h2>Une communauté connectée au-delà des <span>frontières</span></h2>
+            <p>
+              Grâce aux outils numériques, notre communauté peut rester connectée, partager des enseignements, suivre les programmes, participer aux groupes et accéder aux ressources de l'Église.
+            </p>
+            <p>
+              Le numérique est pour nous un moyen de servir la mission et non une fin en soi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section about-cta-section">
+      <div class="container">
+        <div class="about-cta-box">
+          <span class="section-badge-sub">Rejoignez-nous</span>
+          <h2>Vous êtes les bienvenus <span>parmi nous</span></h2>
+          <p>
+            Découvrez nos programmes et participez à la vie de la communauté.
+          </p>
+          <div class="about-cta-actions">
+            <a href="programme.html" class="btn btn-gold">
+              Voir le programme <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="pour-vous.html" class="btn btn-glass">
+              Faire un premier pas
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="../images/logo.jpg" alt="Logo">
+          <div>
+            <h4>La Synagogue de la Réconciliation</h4>
+            <span>Jésus-Christ parmi les Nations</span>
+          </div>
+        </div>
+        <p>Une station de grâce et de vérité établie pour élever les nations dans la crainte de Dieu et l'amour fraternel.</p>
+      </div>
+
+      <div class="footer-links-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="a-propos.html">L'Église</a></li>
+          <li><a href="programme.html">Programmes</a></li>
+          <li><a href="multimedia/index.html">Multimédia</a></li>
+          <li><a href="pour-vous.html">Pour vous</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social-col">
+        <h5>Restons Connectés</h5>
+        <p>Suivez nos diffusions et actualités mondiales :</p>
+        <div class="footer-social-icons">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p>&copy; 2026 La Synagogue de la Réconciliation. Tous droits réservés.</p>
+        <p class="design-credit">Plateforme PWA Internationale</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NAVIGATION MOBILE BASSE (4 ONGLETS) -->
+  <nav class="bottom-nav" aria-label="Navigation mobile">
+    <a href="../index.html" class="bottom-nav-item">
+      <i class="fa-solid fa-house-chimney"></i>
+      <span>Accueil</span>
+    </a>
+    <a href="pour-vous.html" class="bottom-nav-item">
+      <i class="fa-solid fa-heart"></i>
+      <span>Pour vous</span>
+    </a>
+    <a href="programme.html" class="bottom-nav-item">
+      <i class="fa-solid fa-calendar-check"></i>
+      <span>Programme</span>
+    </a>
+    <a href="contact.html" class="bottom-nav-item">
+      <i class="fa-solid fa-envelope"></i>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <script src="../js/main.js" defer></script>
+  <script src="../js/bot.js" defer></script>
+</body>
+</html>

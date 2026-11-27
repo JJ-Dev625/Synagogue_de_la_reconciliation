@@ -1,6 +1,6 @@
 /* =========================================================
    LA SYNAGOGUE DE LA RÉCONCILIATION — JS COMMUN
-   <script src="js/main.js" defer></script>  (../js/main.js dans /pages)
+   <script src="js/main.js" defer></script>  (../js/main.js ou ../../js/main.js)
 ========================================================= */
 (() => {
     'use strict';
@@ -35,6 +35,17 @@
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
     }
 
+    /* ---------- Sous-menu multimédia (mobile) ---------- */
+    const multimediaToggle = $('#multimediaToggle');
+    const multimediaSubmenu = $('#multimediaSubmenu');
+    if (multimediaToggle && multimediaSubmenu) {
+        multimediaToggle.addEventListener('click', () => {
+            const open = multimediaToggle.classList.toggle('open');
+            multimediaSubmenu.classList.toggle('open', open);
+            multimediaToggle.setAttribute('aria-expanded', String(open));
+        });
+    }
+
     /* ---------- Sous-menu communauté (mobile) ---------- */
     const communityToggle = $('#communityToggle');
     const communitySubmenu = $('#communitySubmenu');
@@ -46,34 +57,69 @@
         });
     }
 
-    /* ---------- Thème clair / sombre ---------- */
-    const themeToggle = $('#themeToggle');
-    const drawerThemeToggle = $('#drawerThemeToggle');
+    /* ---------- Activation / désactivation d'Aylo (sidebar) ---------- */
+    const ayloToggle = $('#ayloSidebarToggle');
+    const ayloStatus = $('#ayloSidebarStatus');
 
-    const updateThemeIcons = (dark) => {
-        if (themeToggle) themeToggle.innerHTML = '<i class="fa-solid ' + (dark ? 'fa-sun' : 'fa-moon') + '"></i>';
-        if (drawerThemeToggle) {
-            drawerThemeToggle.innerHTML = dark
-                ? '<i class="fa-solid fa-sun"></i><span>Mode clair</span>'
-                : '<i class="fa-solid fa-moon"></i><span>Mode sombre</span>';
+    const applyAyloState = (enabled, emitEvent = true) => {
+        const isEnabled = Boolean(enabled);
+        document.body.classList.toggle('aylo-disabled', !isEnabled);
+        store.set('aylo_enabled', isEnabled ? 'true' : 'false');
+
+        if (ayloToggle) {
+            ayloToggle.setAttribute('aria-checked', String(isEnabled));
+            ayloToggle.classList.toggle('active', isEnabled);
+        }
+        if (ayloStatus) {
+            ayloStatus.textContent = isEnabled ? 'Activé' : 'Désactivé';
+        }
+
+        $$('#ayloWidget, #ayloBot, .aylo-widget, .aylo-bot, [data-aylo]').forEach((el) => {
+            if (el === ayloToggle || el === ayloStatus) return;
+            el.hidden = !isEnabled;
+            el.style.display = isEnabled ? '' : 'none';
+        });
+
+        if (emitEvent) {
+            document.dispatchEvent(new CustomEvent('aylo:toggle', { detail: { enabled: isEnabled } }));
+        }
+    };
+
+    const initialAyloEnabled = store.get('aylo_enabled') !== 'false';
+    applyAyloState(initialAyloEnabled, false);
+
+    if (ayloToggle) {
+        ayloToggle.addEventListener('click', () => {
+            const nextState = ayloToggle.getAttribute('aria-checked') !== 'true';
+            applyAyloState(nextState, true);
+        });
+    }
+
+    /* ---------- Thème clair / sombre (header) ---------- */
+    const themeToggle = $('#themeToggle');
+
+    const updateThemeIcon = (dark) => {
+        if (themeToggle) {
+            themeToggle.innerHTML = '<i class="fa-solid ' + (dark ? 'fa-sun' : 'fa-moon') + '"></i>';
         }
     };
     const setTheme = (theme) => {
         const dark = theme === 'dark';
         document.body.classList.toggle('dark', dark);
         store.set('theme', dark ? 'dark' : 'light');
-        updateThemeIcons(dark);
+        updateThemeIcon(dark);
     };
     const toggleTheme = () => setTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
 
     setTheme(store.get('theme') === 'dark' ? 'dark' : 'light');
     if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
-    if (drawerThemeToggle) drawerThemeToggle.addEventListener('click', toggleTheme);
 
     /* ---------- Lien actif automatique (toutes les pages) ---------- */
-    const clean = (p) => p.replace(/index\.html$/, '');
+    const clean = (p) => p.toLowerCase().replace(/index\.html$/, '');
     $$('.nav-link, .bottom-nav-item').forEach((a) => {
-        const u = new URL(a.getAttribute('href'), location.href);
+        const href = a.getAttribute('href');
+        if (!href) return;
+        const u = new URL(href, location.href);
         if (u.hash) return;
         a.classList.toggle('active', clean(u.pathname) === clean(location.pathname));
     });
@@ -98,10 +144,21 @@
         const start = () => { if (!timer && !reduce) timer = setInterval(() => show((current + 1) % slides.length), 7000); };
 
         dots.forEach((d, i) => d.addEventListener('click', () => { show(i); stop(); start(); }));
+        const go = (dir) => { show((current + dir + slides.length) % slides.length); stop(); start(); };
+        $$('.hero-arrow').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.dir) || 0)));
         const hero = $('.hero-international');
         if (hero) {
             hero.addEventListener('mouseenter', stop);
             hero.addEventListener('mouseleave', start);
+
+            let sx = null;
+            hero.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+            hero.addEventListener('touchend', (e) => {
+                if (sx === null) return;
+                const dx = e.changedTouches[0].clientX - sx;
+                sx = null;
+                if (Math.abs(dx) > 50) { go(dx < 0 ? 1 : -1); }
+            }, { passive: true });
         }
         document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
         show(0);

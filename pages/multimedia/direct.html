@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Suivez les diffusions en direct de La Synagogue de la Réconciliation de Jésus-Christ parmi les Nations.">
+  <title>Direct | Multimédia — La Synagogue de la Réconciliation</title>
+
+  <link rel="manifest" href="../../manifest.json">
+  <meta name="theme-color" content="#001638">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/multimedia.css">
+  <link rel="stylesheet" href="../../css/direct.css">
+  <link rel="stylesheet" href="../../css/bot2.css">
+</head>
+<body data-page="direct">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="../../Index.html" class="logo" aria-label="Accueil">
+        <img src="../../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <div class="logo-text">
+          <span class="logo-title">La Synagogue</span>
+          <span class="logo-subtitle">Des Nations</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="../../Index.html" class="nav-link">Accueil</a>
+        <a href="../a-propos.html" class="nav-link">L'Église</a>
+        <a href="../programme.html" class="nav-link">Programmes</a>
+
+        <div class="dropdown-desktop">
+          <a href="../communaute/index.html" class="nav-link dropdown-toggle">
+            Communauté <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="../communaute/louange.html"><i class="fa-solid fa-music"></i> Louange</a>
+            <a href="../communaute/jeunes.html"><i class="fa-solid fa-user-graduate"></i> Jeunesse</a>
+            <a href="../communaute/intercession.html"><i class="fa-solid fa-hands-praying"></i> Intercession</a>
+            <a href="../communaute/ecodim.html"><i class="fa-solid fa-child-reaching"></i> Ecodim</a>
+            <a href="../communaute/securite-accueil.html"><i class="fa-solid fa-shield-heart"></i> Sécurité &amp; Accueil</a>
+            <a href="../communaute/audiovisuel.html"><i class="fa-solid fa-video"></i> Audiovisuel</a>
+          </div>
+        </div>
+
+        <a href="index.html" class="nav-link active">Médias</a>
+        <a href="../pour-vous.html" class="nav-link">Pour vous</a>
+        <a href="../contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="direct.html" class="live-badge-btn" title="Suivre le culte en direct">
+          <span class="live-pulse"></span>
+          <span>LIVE</span>
+        </a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Changer de thème">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sideMenu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU MOBILE -->
+  <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
+  <aside id="sideMenu" class="side-menu" aria-hidden="true">
+    <div class="side-menu-header">
+      <div class="drawer-logo">
+        <img src="../../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <span>La Synagogue de la Réconciliation</span>
+      </div>
+      <button id="closeMenu" class="close-menu" type="button" aria-label="Fermer le menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" aria-label="Menu mobile">
+      <a href="../a-propos.html"><i class="fa-solid fa-church"></i><span>L'Église &amp; Vision</span></a>
+
+      <button id="multimediaToggle" class="community-toggle open" type="button" aria-expanded="true" aria-controls="multimediaSubmenu">
+        <span><i class="fa-solid fa-photo-film"></i>Multimédia</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="multimediaSubmenu" class="community-submenu open">
+        <a href="index.html"><i class="fa-solid fa-photo-film"></i>Accueil multimédia</a>
+        <a href="direct.html" class="active" aria-current="page"><i class="fa-solid fa-tower-broadcast"></i>Direct</a>
+        <a href="photos.html"><i class="fa-solid fa-images"></i>Photos</a>
+        <a href="videos.html"><i class="fa-solid fa-video"></i>Vidéos</a>
+        <a href="documents.html"><i class="fa-solid fa-file-pdf"></i>Documents</a>
+      </div>
+
+      <button id="communityToggle" class="community-toggle" type="button" aria-expanded="false" aria-controls="communitySubmenu">
+        <span><i class="fa-solid fa-globe"></i>Départements &amp; Œuvres</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="communitySubmenu" class="community-submenu">
+        <a href="../communaute/index.html"><i class="fa-solid fa-users"></i>Toutes les communautés</a>
+        <a href="../communaute/louange.html"><i class="fa-solid fa-music"></i>Louange</a>
+        <a href="../communaute/jeunes.html"><i class="fa-solid fa-user-graduate"></i>Jeunesse Globale</a>
+        <a href="../communaute/intercession.html"><i class="fa-solid fa-hands-praying"></i>Intercession</a>
+        <a href="../communaute/ecodim.html"><i class="fa-solid fa-child-reaching"></i>Ecodim</a>
+        <a href="../communaute/securite-accueil.html"><i class="fa-solid fa-shield-heart"></i>Sécurité &amp; Accueil</a>
+        <a href="../communaute/audiovisuel.html"><i class="fa-solid fa-video"></i>Audiovisuel</a>
+      </div>
+
+      <button id="ayloSidebarToggle" class="community-toggle aylo-sidebar-toggle" type="button" role="switch" aria-checked="true" aria-label="Activer ou désactiver Aylo">
+        <span><i class="fa-solid fa-robot"></i>Assistant Aylo</span>
+        <span id="ayloSidebarStatus" class="aylo-toggle-state">Activé</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+    <!-- HERO -->
+    <section class="media-hero" style="background-image: url('../../images/01.jpg');">
+      <div class="media-hero-overlay"></div>
+      <div class="container media-hero-content">
+        <span class="section-badge-sub"><i class="fa-solid fa-tower-broadcast"></i> Diffusion en Direct</span>
+        <h1>Suivre le <span>direct</span></h1>
+        <p>
+          Retrouvez ici les diffusions en direct de nos cultes, moments de prière et rassemblements de l'Église.
+        </p>
+      </div>
+    </section>
+
+    <!-- SOUS-NAVIGATION MULTIMÉDIA -->
+    <section class="direct-subnav-bar">
+      <div class="container">
+        <nav class="direct-subnav-links" aria-label="Navigation multimédia">
+          <a href="index.html" class="direct-subnav-link">
+            <i class="fa-solid fa-photo-film"></i>
+            <span>Multimédia</span>
+          </a>
+          <a href="photos.html" class="direct-subnav-link">
+            <i class="fa-solid fa-images"></i>
+            <span>Photos</span>
+          </a>
+          <a href="videos.html" class="direct-subnav-link">
+            <i class="fa-solid fa-video"></i>
+            <span>Vidéos</span>
+          </a>
+          <a href="direct.html" class="direct-subnav-link active" aria-current="page">
+            <i class="fa-solid fa-tower-broadcast"></i>
+            <span>Direct</span>
+          </a>
+          <a href="documents.html" class="direct-subnav-link">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>Documents</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- LECTEUR PRINCIPAL -->
+    <section class="section media-section direct-player-section">
+      <div class="container">
+        <div class="direct-player-shell">
+          <div class="direct-player-top">
+            <div class="direct-status-wrap">
+              <span id="liveStatusPill" class="direct-status-pill is-standby">
+                <span class="direct-status-dot"></span>
+                <span id="liveStatusText">En attente de diffusion</span>
+              </span>
+              <span id="liveStreamLabel" class="direct-stream-label">Flux officiel de l'Église</span>
+            </div>
+
+            <button type="button" id="shareDirectBtn" class="direct-share-btn">
+              <i class="fa-solid fa-share-nodes"></i> Partager le direct
+            </button>
+          </div>
+
+          <!-- Zone d'intégration du flux (iframe YouTube ou état d'attente) -->
+          <div id="livePlayerFrameBox" class="direct-frame-box">
+            <div id="liveStandbyState" class="direct-standby">
+              <img src="../../images/01.jpg" alt="Salle de culte et diffusion de l'Église" class="direct-standby-bg" loading="lazy">
+              <div class="direct-standby-overlay"></div>
+              <div class="direct-standby-content">
+                <div class="direct-standby-icon">
+                  <i class="fa-solid fa-tower-broadcast"></i>
+                </div>
+                <h2>Espace de diffusion en direct</h2>
+                <p>
+                  Aucune diffusion n'est active pour le moment. Lorsqu'un culte ou un événement est retransmis, le lecteur s'affiche ici.
+                </p>
+                <div class="direct-standby-actions">
+                  <a href="../programme.html" class="btn btn-gold">
+                    <i class="fa-solid fa-calendar-check"></i> Consulter le programme
+                  </a>
+                  <a href="videos.html" class="btn btn-outline-gold">
+                    <i class="fa-solid fa-video"></i> Voir les vidéos récentes
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div id="liveEmbedWrapper" class="direct-embed-wrapper" hidden>
+              <iframe
+                id="liveYoutubeIframe"
+                title="Diffusion en direct"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="direct-player-footer">
+            <div>
+              <h3 id="liveSessionTitle">Diffusion de La Synagogue de la Réconciliation</h3>
+              <p id="liveSessionDesc">
+                Connectez-vous à l'heure de nos cultes ou retrouvez nos messages enregistrés dans la vidéothèque.
+              </p>
+            </div>
+            <a id="externalLiveLink" href="#" class="btn btn-outline-gold" target="_blank" rel="noopener noreferrer">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Ouvrir sur la chaîne
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCÈS RAPIDES -->
+    <section class="section media-section media-section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge-sub">Accompagnement</span>
+          <h2>Pour aller plus <span>loin</span></h2>
+          <p>Retrouvez nos autres espaces pendant ou en dehors des diffusions.</p>
+        </div>
+
+        <div class="direct-info-grid">
+          <article class="direct-info-card">
+            <div class="direct-info-icon"><i class="fa-solid fa-calendar-days"></i></div>
+            <h3>Nos rendez-vous</h3>
+            <p>Consultez le programme des cultes et rencontres organisés par l'Église.</p>
+            <a href="../programme.html" class="direct-info-link">
+              Voir le programme <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </article>
+
+          <article class="direct-info-card">
+            <div class="direct-info-icon"><i class="fa-solid fa-film"></i></div>
+            <h3>Replays &amp; archives</h3>
+            <p>Revoir les prédications, enseignements et moments forts déjà publiés.</p>
+            <a href="videos.html" class="direct-info-link">
+              Accéder aux vidéos <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </article>
+
+          <article class="direct-info-card">
+            <div class="direct-info-icon"><i class="fa-solid fa-hands-praying"></i></div>
+            <h3>Besoin de prière ou d'aide ?</h3>
+            <p>Écrivez à l'équipe de l'Église pour toute demande ou question.</p>
+            <a href="../contact.html" class="direct-info-link">
+              Nous contacter <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section media-cta-section">
+      <div class="container">
+        <div class="media-cta-box">
+          <div>
+            <span class="section-badge-sub">Communauté</span>
+            <h2>Envie de découvrir nos <span>départements</span> ?</h2>
+            <p>
+              Louange, jeunesse, intercession, Ecodim, accueil et audiovisuel : explorez la vie de la communauté.
+            </p>
+          </div>
+          <a href="../communaute/index.html" class="btn btn-gold">
+            Voir la communauté <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="../../images/logo.jpg" alt="Logo">
+          <div>
+            <h4>La Synagogue de la Réconciliation</h4>
+            <span>Jésus-Christ parmi les Nations</span>
+          </div>
+        </div>
+        <p>Une station de grâce et de vérité établie pour élever les nations dans la crainte de Dieu et l'amour fraternel.</p>
+      </div>
+
+      <div class="footer-links-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="../../Index.html">Accueil</a></li>
+          <li><a href="../a-propos.html">L'Église</a></li>
+          <li><a href="../programme.html">Programmes</a></li>
+          <li><a href="index.html">Multimédia</a></li>
+          <li><a href="../pour-vous.html">Pour vous</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social-col">
+        <h5>Restons Connectés</h5>
+        <p>Suivez nos diffusions et actualités mondiales :</p>
+        <div class="footer-social-icons">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p>&copy; <span id="currentYear">2026</span> La Synagogue de la Réconciliation. Tous droits réservés.</p>
+        <p class="design-credit">Plateforme PWA Internationale</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NAVIGATION MOBILE BASSE (4 ONGLETS) -->
+  <nav class="bottom-nav" aria-label="Navigation mobile">
+    <a href="../../Index.html" class="bottom-nav-item">
+      <i class="fa-solid fa-house-chimney"></i>
+      <span>Accueil</span>
+    </a>
+    <a href="../pour-vous.html" class="bottom-nav-item">
+      <i class="fa-solid fa-heart"></i>
+      <span>Pour vous</span>
+    </a>
+    <a href="../programme.html" class="bottom-nav-item">
+      <i class="fa-solid fa-calendar-check"></i>
+      <span>Programme</span>
+    </a>
+    <a href="../contact.html" class="bottom-nav-item">
+      <i class="fa-solid fa-envelope"></i>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/bot.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const yearEl = document.getElementById("currentYear");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      /* Configuration du flux direct :
+         Renseignez youtubeEmbedUrl (ex. "https://www.youtube.com/embed/VIDEO_ID")
+         et externalUrl lorsqu'un direct est actif. */
+      const liveConfig = {
+        isLive: false,
+        youtubeEmbedUrl: "",
+        externalUrl: "",
+        title: "Diffusion de La Synagogue de la Réconciliation",
+        description: "Connectez-vous à l'heure de nos cultes ou retrouvez nos messages enregistrés dans la vidéothèque."
+      };
+
+      const pill = document.getElementById("liveStatusPill");
+      const statusText = document.getElementById("liveStatusText");
+      const standbyEl = document.getElementById("liveStandbyState");
+      const embedWrapper = document.getElementById("liveEmbedWrapper");
+      const iframe = document.getElementById("liveYoutubeIframe");
+      const sessionTitle = document.getElementById("liveSessionTitle");
+      const sessionDesc = document.getElementById("liveSessionDesc");
+      const externalLink = document.getElementById("externalLiveLink");
+      const shareBtn = document.getElementById("shareDirectBtn");
+
+      if (sessionTitle) sessionTitle.textContent = liveConfig.title;
+      if (sessionDesc) sessionDesc.textContent = liveConfig.description;
+
+      if (liveConfig.isLive && liveConfig.youtubeEmbedUrl && iframe && embedWrapper && standbyEl) {
+        iframe.src = liveConfig.youtubeEmbedUrl;
+        embedWrapper.hidden = false;
+        standbyEl.hidden = true;
+        pill?.classList.remove("is-standby");
+        pill?.classList.add("is-live");
+        if (statusText) statusText.textContent = "En direct";
+      }
+
+      externalLink?.addEventListener("click", event => {
+        if (!liveConfig.externalUrl) {
+          event.preventDefault();
+          console.log("Lien externe de la chaîne / du direct à renseigner.");
+        } else {
+          externalLink.href = liveConfig.externalUrl;
+        }
+      });
+
+      shareBtn?.addEventListener("click", async () => {
+        const shareData = {
+          title: "Direct — La Synagogue de la Réconciliation",
+          text: "Suivez les diffusions de La Synagogue de la Réconciliation.",
+          url: window.location.href
+        };
+
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+          } catch (err) {
+            if (err.name !== "AbortError") {
+              console.error("Erreur de partage :", err);
+            }
+          }
+          return;
+        }
+
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          alert("Lien de la page direct copié.");
+        } catch (err) {
+          alert("Impossible de copier le lien.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvrez les programmes hebdomadaires et les activités de La Synagogue de la Réconciliation de Jésus-Christ parmi les Nations.">
+  <title>Programme — La Synagogue de la Réconciliation</title>
+
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#001638">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/programme.css">
+  <link rel="stylesheet" href="../css/bot2.css">
+</head>
+<body data-page="programme">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="../index.html" class="logo" aria-label="Accueil">
+        <img src="../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <div class="logo-text">
+          <span class="logo-title">La Synagogue</span>
+          <span class="logo-subtitle">Des Nations</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="../index.html" class="nav-link">Accueil</a>
+        <a href="a-propos.html" class="nav-link">L'Église</a>
+        <a href="programme.html" class="nav-link active">Programmes</a>
+
+        <div class="dropdown-desktop">
+          <a href="communaute/index.html" class="nav-link dropdown-toggle">
+            Communauté <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="communaute/louange.html"><i class="fa-solid fa-music"></i> Louange</a>
+            <a href="communaute/jeunes.html"><i class="fa-solid fa-user-graduate"></i> Jeunesse</a>
+            <a href="communaute/intercession.html"><i class="fa-solid fa-hands-praying"></i> Intercession</a>
+            <a href="communaute/ecodim.html"><i class="fa-solid fa-child-reaching"></i> Ecodim</a>
+            <a href="communaute/securite-accueil.html"><i class="fa-solid fa-shield-heart"></i> Sécurité &amp; Accueil</a>
+            <a href="communaute/audiovisuel.html"><i class="fa-solid fa-video"></i> Audiovisuel</a>
+          </div>
+        </div>
+
+        <a href="multimedia/index.html" class="nav-link">Médias</a>
+        <a href="pour-vous.html" class="nav-link">Pour vous</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="multimedia/direct.html" class="live-badge-btn" title="Suivre le culte en direct">
+          <span class="live-pulse"></span>
+          <span>LIVE</span>
+        </a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Changer de thème">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sideMenu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU MOBILE -->
+  <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
+  <aside id="sideMenu" class="side-menu" aria-hidden="true">
+    <div class="side-menu-header">
+      <div class="drawer-logo">
+        <img src="../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <span>La Synagogue de la Réconciliation</span>
+      </div>
+      <button id="closeMenu" class="close-menu" type="button" aria-label="Fermer le menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" aria-label="Menu mobile">
+      <a href="a-propos.html"><i class="fa-solid fa-church"></i><span>L'Église &amp; Vision</span></a>
+
+      <button id="multimediaToggle" class="community-toggle" type="button" aria-expanded="false" aria-controls="multimediaSubmenu">
+        <span><i class="fa-solid fa-photo-film"></i>Multimédia</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="multimediaSubmenu" class="community-submenu">
+        <a href="multimedia/index.html"><i class="fa-solid fa-photo-film"></i>Accueil multimédia</a>
+        <a href="multimedia/direct.html"><i class="fa-solid fa-tower-broadcast"></i>Direct</a>
+        <a href="multimedia/photos.html"><i class="fa-solid fa-images"></i>Photos</a>
+        <a href="multimedia/videos.html"><i class="fa-solid fa-video"></i>Vidéos</a>
+        <a href="multimedia/documents.html"><i class="fa-solid fa-file-pdf"></i>Documents</a>
+      </div>
+
+      <button id="communityToggle" class="community-toggle" type="button" aria-expanded="false" aria-controls="communitySubmenu">
+        <span><i class="fa-solid fa-globe"></i>Départements &amp; Œuvres</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="communitySubmenu" class="community-submenu">
+        <a href="communaute/index.html"><i class="fa-solid fa-users"></i>Toutes les communautés</a>
+        <a href="communaute/louange.html"><i class="fa-solid fa-music"></i>Louange</a>
+        <a href="communaute/jeunes.html"><i class="fa-solid fa-user-graduate"></i>Jeunesse Globale</a>
+        <a href="communaute/intercession.html"><i class="fa-solid fa-hands-praying"></i>Intercession</a>
+        <a href="communaute/ecodim.html"><i class="fa-solid fa-child-reaching"></i>Ecodim</a>
+        <a href="communaute/securite-accueil.html"><i class="fa-solid fa-shield-heart"></i>Sécurité &amp; Accueil</a>
+        <a href="communaute/audiovisuel.html"><i class="fa-solid fa-video"></i>Audiovisuel</a>
+      </div>
+
+      <button id="ayloSidebarToggle" class="community-toggle aylo-sidebar-toggle" type="button" role="switch" aria-checked="true" aria-label="Activer ou désactiver Aylo">
+        <span><i class="fa-solid fa-robot"></i>Assistant Aylo</span>
+        <span id="ayloSidebarStatus" class="aylo-toggle-state">Activé</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- CONTENU -->
+  <main>
+    <!-- HERO -->
+    <section class="prog-hero" style="background-image: url('../images/01.jpg');">
+      <div class="prog-hero-overlay"></div>
+      <div class="container prog-hero-content">
+        <span class="section-badge-sub">Vie de l'Église</span>
+        <h1>Programme <span>Hebdomadaire</span></h1>
+        <p>
+          Retrouvez nos différents rendez-vous, cultes et moments de communion fraternelle tout au long de la semaine.
+        </p>
+      </div>
+    </section>
+
+    <!-- PROGRAMMES -->
+    <section class="section prog-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge-sub">Nos Rendez-vous</span>
+          <h2>Les temps forts de la <span>semaine</span></h2>
+          <p>Des moments réguliers pour prier, recevoir la Parole, se former et célébrer ensemble.</p>
+        </div>
+
+        <div class="program-list">
+          <!-- LUNDI -->
+          <article class="program-large-card">
+            <div class="program-day">LUN</div>
+            <div class="program-thumb" style="background-image: url('../images/03.jpg');"></div>
+            <div class="program-content">
+              <span class="program-category">Prière</span>
+              <h3>Intercession</h3>
+              <p>Un temps de prière et d'intercession pour l'Église, les familles et les nations.</p>
+              <div class="program-meta">
+                <span><i class="fa-regular fa-clock"></i> 18h00 - 20h00</span>
+                <span><i class="fa-solid fa-location-dot"></i> Église</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- MARDI -->
+          <article class="program-large-card">
+            <div class="program-day">MAR</div>
+            <div class="program-thumb" style="background-image: url('../images/04.jpg');"></div>
+            <div class="program-content">
+              <span class="program-category">Enseignement</span>
+              <h3>Culte d'enseignement</h3>
+              <p>Un moment consacré à l'approfondissement de la Parole de Dieu et des fondements de la foi.</p>
+              <div class="program-meta">
+                <span><i class="fa-regular fa-clock"></i> 18h00 - 20h00</span>
+                <span><i class="fa-solid fa-location-dot"></i> Église</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- MERCREDI -->
+          <article class="program-large-card">
+            <div class="program-day">MER</div>
+            <div class="program-thumb" style="background-image: url('../images/pr.jpg');"></div>
+            <div class="program-content">
+              <span class="program-category">Orientation</span>
+              <h3>Entretien avec la Servante de Dieu</h3>
+              <p>Un temps d'échange, d'écoute et d'accompagnement spirituel personnalisé.</p>
+              <div class="program-meta">
+                <span><i class="fa-regular fa-clock"></i> 18h00 - 20h00</span>
+                <span><i class="fa-solid fa-location-dot"></i> Église</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- JEUDI -->
+          <article class="program-large-card">
+            <div class="program-day">JEU</div>
+            <div class="program-thumb" style="background-image: url('../images/02.jpg');"></div>
+            <div class="program-content">
+              <span class="program-category">Formation</span>
+              <h3>École du ministère</h3>
+              <p>Formation et équipement des ouvriers pour le service dans l'œuvre de Dieu.</p>
+              <div class="program-meta">
+                <span><i class="fa-regular fa-clock"></i> 18h00 - 20h00</span>
+                <span><i class="fa-solid fa-location-dot"></i> Église</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- VENDREDI -->
+          <article class="program-large-card">
+            <div class="program-day">VEN</div>
+            <div class="program-thumb" style="background-image: url('../images/05.jpg');"></div>
+            <div class="program-content">
+              <span class="program-category">Délivrance</span>
+              <h3>Culte de délivrance, combat spirituel et de guérison</h3>
+              <p>Un temps de puissance dans la présence de Dieu pour briser les jougs et recevoir la guérison.</p>
+              <div class="program-meta">
+                <span><i class="fa-regular fa-clock"></i> 18h00 - 20h00</span>
+                <span><i class="fa-solid fa-location-dot"></i> Église</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- SAMEDI -->
+          <article class="program-large-card">
+            <div class="program-day">SAM</div>
+            <div class="program-thumb" style="background-image: url('../images/01.jpg');"></div>
+            <div class="program-content">
+              <span class="program-category">Musique &amp; Médias</span>
+              <h3>Répétition des chantres</h3>
+              <p>Préparation des chants et de la louange pour le culte dominical. <em>(À venir : réunion du comité audiovisuel)</em></p>
+              <div class="program-meta">
+                <span><i class="fa-regular fa-clock"></i> 18h00 - 20h00</span>
+                <span><i class="fa-solid fa-location-dot"></i> Église</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- DIMANCHE -->
+          <article class="program-large-card">
+            <div class="program-day">DIM</div>
+            <div class="program-thumb" style="background-image: url('../images/02.jpg');"></div>
+            <div class="program-content">
+              <span class="program-category">Culte principal</span>
+              <h3>Culte d'adoration et d'action de grâce</h3>
+              <p>La grande célébration hebdomadaire de l'église, réunissant toute la communauté dans la joie et la reconnaissance.</p>
+              <div class="program-meta">
+                <span><i class="fa-regular fa-clock"></i> 09h30 - 13h30</span>
+                <span><i class="fa-solid fa-location-dot"></i> Église</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section prog-cta-section">
+      <div class="container">
+        <div class="prog-cta-box">
+          <span class="section-badge-sub">À ne pas manquer</span>
+          <h2>Restez connectés à la vie de <span>l'Église</span></h2>
+          <p>
+            Les horaires et événements pourront être actualisés directement depuis l'administration.
+          </p>
+          <a href="contact.html" class="btn btn-gold">
+            Nous contacter <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="../images/logo.jpg" alt="Logo">
+          <div>
+            <h4>La Synagogue de la Réconciliation</h4>
+            <span>Jésus-Christ parmi les Nations</span>
+          </div>
+        </div>
+        <p>Une station de grâce et de vérité établie pour élever les nations dans la crainte de Dieu et l'amour fraternel.</p>
+      </div>
+
+      <div class="footer-links-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="a-propos.html">L'Église</a></li>
+          <li><a href="programme.html">Programmes</a></li>
+          <li><a href="multimedia/index.html">Multimédia</a></li>
+          <li><a href="pour-vous.html">Pour vous</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social-col">
+        <h5>Restons Connectés</h5>
+        <p>Suivez nos diffusions et actualités mondiales :</p>
+        <div class="footer-social-icons">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p>&copy; 2026 La Synagogue de la Réconciliation. Tous droits réservés.</p>
+        <p class="design-credit">Plateforme PWA Internationale</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NAVIGATION MOBILE BASSE (4 ONGLETS) -->
+  <nav class="bottom-nav" aria-label="Navigation mobile">
+    <a href="../index.html" class="bottom-nav-item">
+      <i class="fa-solid fa-house-chimney"></i>
+      <span>Accueil</span>
+    </a>
+    <a href="pour-vous.html" class="bottom-nav-item">
+      <i class="fa-solid fa-heart"></i>
+      <span>Pour vous</span>
+    </a>
+    <a href="programme.html" class="bottom-nav-item active">
+      <i class="fa-solid fa-calendar-check"></i>
+      <span>Programme</span>
+    </a>
+    <a href="contact.html" class="bottom-nav-item">
+      <i class="fa-solid fa-envelope"></i>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <script src="../js/main.js" defer></script>
+  <script src="../js/bot.js" defer></script>
+</body>
+</html>

@@ -77,4 +77,44 @@ body.menu-open .aylo { opacity: 0 !important; visibility: hidden; }
     .aylo, .aylo-bubble, .aylo-spot, .aylo-tilt { transition-duration: .01ms !important; }
 }
 
+/* ==========================================================================
+   Interrupteur Assistant Aylo dans la sidebar (#ayloSidebarToggle)
+   ========================================================================== */
+.aylo-sidebar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.aylo-sidebar-toggle > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.aylo-toggle-state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: rgba(212, 175, 55, 0.16);
+  color: #d4af37;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.aylo-sidebar-toggle.is-muted .aylo-toggle-state,
+.aylo-sidebar-toggle[aria-checked="false"] .aylo-toggle-state {
+  background: rgba(148, 163, 184, 0.16);
+  color: #94a3b8;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
 

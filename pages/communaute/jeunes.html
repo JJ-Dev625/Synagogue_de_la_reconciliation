@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvrez le département Jeunesse Globale de La Synagogue de la Réconciliation de Jésus-Christ parmi les Nations.">
+  <title>Jeunesse Globale | Communauté — La Synagogue de la Réconciliation</title>
+
+  <link rel="manifest" href="../../manifest.json">
+  <meta name="theme-color" content="#001638">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/communaute.css">
+  <link rel="stylesheet" href="../../css/jeunes.css">
+  <link rel="stylesheet" href="../../css/bot2.css">
+</head>
+<body data-page="jeunes">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="../../Index.html" class="logo" aria-label="Accueil">
+        <img src="../../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <div class="logo-text">
+          <span class="logo-title">La Synagogue</span>
+          <span class="logo-subtitle">Des Nations</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="../../Index.html" class="nav-link">Accueil</a>
+        <a href="../a-propos.html" class="nav-link">L'Église</a>
+        <a href="../programme.html" class="nav-link">Programmes</a>
+
+        <div class="dropdown-desktop">
+          <a href="index.html" class="nav-link dropdown-toggle active">
+            Communauté <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="louange.html"><i class="fa-solid fa-music"></i> Louange</a>
+            <a href="jeunes.html"><i class="fa-solid fa-user-graduate"></i> Jeunesse</a>
+            <a href="intercession.html"><i class="fa-solid fa-hands-praying"></i> Intercession</a>
+            <a href="ecodim.html"><i class="fa-solid fa-child-reaching"></i> Ecodim</a>
+            <a href="securite-accueil.html"><i class="fa-solid fa-shield-heart"></i> Sécurité &amp; Accueil</a>
+            <a href="audiovisuel.html"><i class="fa-solid fa-video"></i> Audiovisuel</a>
+          </div>
+        </div>
+
+        <a href="../multimedia/index.html" class="nav-link">Médias</a>
+        <a href="../pour-vous.html" class="nav-link">Pour vous</a>
+        <a href="../contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="../multimedia/direct.html" class="live-badge-btn" title="Suivre le culte en direct">
+          <span class="live-pulse"></span>
+          <span>LIVE</span>
+        </a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Changer de thème">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sideMenu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU MOBILE -->
+  <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
+  <aside id="sideMenu" class="side-menu" aria-hidden="true">
+    <div class="side-menu-header">
+      <div class="drawer-logo">
+        <img src="../../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <span>La Synagogue de la Réconciliation</span>
+      </div>
+      <button id="closeMenu" class="close-menu" type="button" aria-label="Fermer le menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" aria-label="Menu mobile">
+      <a href="../a-propos.html"><i class="fa-solid fa-church"></i><span>L'Église &amp; Vision</span></a>
+
+      <button id="multimediaToggle" class="community-toggle" type="button" aria-expanded="false" aria-controls="multimediaSubmenu">
+        <span><i class="fa-solid fa-photo-film"></i>Multimédia</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="multimediaSubmenu" class="community-submenu">
+        <a href="../multimedia/index.html"><i class="fa-solid fa-photo-film"></i>Accueil multimédia</a>
+        <a href="../multimedia/direct.html"><i class="fa-solid fa-tower-broadcast"></i>Direct</a>
+        <a href="../multimedia/photos.html"><i class="fa-solid fa-images"></i>Photos</a>
+        <a href="../multimedia/videos.html"><i class="fa-solid fa-video"></i>Vidéos</a>
+        <a href="../multimedia/documents.html"><i class="fa-solid fa-file-pdf"></i>Documents</a>
+      </div>
+
+      <button id="communityToggle" class="community-toggle open" type="button" aria-expanded="true" aria-controls="communitySubmenu">
+        <span><i class="fa-solid fa-globe"></i>Départements &amp; Œuvres</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="communitySubmenu" class="community-submenu open">
+        <a href="index.html"><i class="fa-solid fa-users"></i>Toutes les communautés</a>
+        <a href="louange.html"><i class="fa-solid fa-music"></i>Louange</a>
+        <a href="jeunes.html" class="active" aria-current="page"><i class="fa-solid fa-user-graduate"></i>Jeunesse Globale</a>
+        <a href="intercession.html"><i class="fa-solid fa-hands-praying"></i>Intercession</a>
+        <a href="ecodim.html"><i class="fa-solid fa-child-reaching"></i>Ecodim</a>
+        <a href="securite-accueil.html"><i class="fa-solid fa-shield-heart"></i>Sécurité &amp; Accueil</a>
+        <a href="audiovisuel.html"><i class="fa-solid fa-video"></i>Audiovisuel</a>
+      </div>
+
+      <button id="ayloSidebarToggle" class="community-toggle aylo-sidebar-toggle" type="button" role="switch" aria-checked="true" aria-label="Activer ou désactiver Aylo">
+        <span><i class="fa-solid fa-robot"></i>Assistant Aylo</span>
+        <span id="ayloSidebarStatus" class="aylo-toggle-state">Activé</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+    <!-- HERO -->
+    <section class="com-hero" style="background-image: url('../../images/01.jpg');">
+      <div class="com-hero-overlay"></div>
+      <div class="container com-hero-content">
+        <span class="section-badge-sub">Département</span>
+        <h1>Jeunesse <span>Globale</span></h1>
+        <p>
+          Une génération appelée à grandir dans la foi, découvrir ses dons et devenir un acteur de la vie de l'Église et de la société.
+        </p>
+      </div>
+    </section>
+
+    <!-- PRÉSENTATION -->
+    <section class="section com-section">
+      <div class="container">
+        <div class="com-two-col">
+          <div class="com-text-block">
+            <span class="section-badge-sub">Notre Vision</span>
+            <h2>Accompagner une génération dans sa <span>foi</span></h2>
+            <p>
+              Le département Jeunes est un espace de communion, d'apprentissage, d'échange et de croissance spirituelle destiné à la jeunesse de notre communauté.
+            </p>
+            <p>
+              Nous souhaitons permettre à chaque jeune de développer une relation personnelle avec Dieu, de mieux comprendre sa foi et de découvrir les dons et les talents qu'il peut mettre au service des autres.
+            </p>
+            <p>
+              Au-delà des rencontres et des activités, le département cherche à former une génération responsable, engagée et consciente de son rôle dans l'Église et dans la société.
+            </p>
+          </div>
+
+          <div class="com-side-stack">
+            <div class="com-photo-frame">
+              <img src="../../images/02.jpg" alt="Rencontres et dynamique de la jeunesse" loading="lazy">
+            </div>
+
+            <div class="com-highlight-card">
+              <div class="com-icon-badge">
+                <i class="fa-solid fa-people-group"></i>
+              </div>
+              <div>
+                <h3>Une jeunesse engagée</h3>
+                <p>
+                  Nous croyons que les jeunes ne sont pas seulement l'Église de demain. Ils ont également une place importante dans l'Église d'aujourd'hui.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOMAINES D'ACTION -->
+    <section class="section com-section responsables-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge-sub">Nos Activités</span>
+          <h2>Grandir, partager et <span>servir</span></h2>
+          <p>
+            Le département Jeunes propose différentes activités permettant de favoriser la croissance spirituelle et humaine.
+          </p>
+        </div>
+
+        <div class="com-pillars-grid">
+          <article class="com-pillar-card">
+            <div class="com-pillar-media">
+              <img src="../../images/01.jpg" alt="Étude biblique des jeunes" loading="lazy">
+            </div>
+            <div class="com-pillar-body">
+              <div class="com-pillar-icon"><i class="fa-solid fa-book-bible"></i></div>
+              <h3>Étude biblique</h3>
+              <p>
+                Des moments consacrés à l'étude de la Parole de Dieu, aux échanges et aux questions liées à la vie chrétienne.
+              </p>
+            </div>
+          </article>
+
+          <article class="com-pillar-card">
+            <div class="com-pillar-media">
+              <img src="../../images/02.jpg" alt="Temps de prière des jeunes" loading="lazy">
+            </div>
+            <div class="com-pillar-body">
+              <div class="com-pillar-icon"><i class="fa-solid fa-hands-praying"></i></div>
+              <h3>Prière</h3>
+              <p>
+                Des temps de prière et de communion permettant aux jeunes de développer leur vie spirituelle.
+              </p>
+            </div>
+          </article>
+
+          <article class="com-pillar-card">
+            <div class="com-pillar-media">
+              <img src="../../images/01.jpg" alt="Communion fraternelle entre jeunes" loading="lazy">
+            </div>
+            <div class="com-pillar-body">
+              <div class="com-pillar-icon"><i class="fa-solid fa-people-group"></i></div>
+              <h3>Communion fraternelle</h3>
+              <p>
+                Des rencontres favorisant l'amitié, le partage, l'entraide et la création de liens solides entre les jeunes.
+              </p>
+            </div>
+          </article>
+
+          <article class="com-pillar-card">
+            <div class="com-pillar-media">
+              <img src="../../images/02.jpg" alt="Évangélisation et mission des jeunes" loading="lazy">
+            </div>
+            <div class="com-pillar-body">
+              <div class="com-pillar-icon"><i class="fa-solid fa-bullhorn"></i></div>
+              <h3>Évangélisation</h3>
+              <p>
+                Encourager les jeunes à partager leur foi et à participer activement à la mission de l'Église.
+              </p>
+            </div>
+          </article>
+
+          <article class="com-pillar-card">
+            <div class="com-pillar-media">
+              <img src="../../images/01.jpg" alt="Développement personnel des jeunes" loading="lazy">
+            </div>
+            <div class="com-pillar-body">
+              <div class="com-pillar-icon"><i class="fa-solid fa-arrow-up-right-dots"></i></div>
+              <h3>Développement personnel</h3>
+              <p>
+                Encourager les jeunes à développer leurs talents, leurs capacités et leur sens des responsabilités.
+              </p>
+            </div>
+          </article>
+
+          <article class="com-pillar-card">
+            <div class="com-pillar-media">
+              <img src="../../images/02.jpg" alt="Projets et initiatives de la jeunesse" loading="lazy">
+            </div>
+            <div class="com-pillar-body">
+              <div class="com-pillar-icon"><i class="fa-solid fa-lightbulb"></i></div>
+              <h3>Projets &amp; initiatives</h3>
+              <p>
+                Donner aux jeunes la possibilité de proposer et de réaliser des initiatives utiles à la communauté.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- REJOINDRE -->
+    <section class="section com-cta-section">
+      <div class="container">
+        <div class="com-cta-box">
+          <div>
+            <span class="section-badge-sub">Rejoindre</span>
+            <h2>Tu veux rejoindre la communauté des <span>jeunes</span> ?</h2>
+            <p>
+              Que tu sois déjà engagé dans l'Église ou que tu souhaites simplement découvrir notre communauté, tu es le bienvenu.
+            </p>
+          </div>
+          <a href="../contact.html?sujet=jeunesse" class="btn btn-gold">
+            Nous contacter <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="../../images/logo.jpg" alt="Logo">
+          <div>
+            <h4>La Synagogue de la Réconciliation</h4>
+            <span>Jésus-Christ parmi les Nations</span>
+          </div>
+        </div>
+        <p>Une station de grâce et de vérité établie pour élever les nations dans la crainte de Dieu et l'amour fraternel.</p>
+      </div>
+
+      <div class="footer-links-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="../../Index.html">Accueil</a></li>
+          <li><a href="../a-propos.html">L'Église</a></li>
+          <li><a href="../programme.html">Programmes</a></li>
+          <li><a href="../multimedia/index.html">Multimédia</a></li>
+          <li><a href="../pour-vous.html">Pour vous</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social-col">
+        <h5>Restons Connectés</h5>
+        <p>Suivez nos diffusions et actualités mondiales :</p>
+        <div class="footer-social-icons">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p>&copy; 2026 La Synagogue de la Réconciliation. Tous droits réservés.</p>
+        <p class="design-credit">Plateforme PWA Internationale</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NAVIGATION MOBILE BASSE (4 ONGLETS) -->
+  <nav class="bottom-nav" aria-label="Navigation mobile">
+    <a href="../../Index.html" class="bottom-nav-item">
+      <i class="fa-solid fa-house-chimney"></i>
+      <span>Accueil</span>
+    </a>
+    <a href="../pour-vous.html" class="bottom-nav-item">
+      <i class="fa-solid fa-heart"></i>
+      <span>Pour vous</span>
+    </a>
+    <a href="../programme.html" class="bottom-nav-item">
+      <i class="fa-solid fa-calendar-check"></i>
+      <span>Programme</span>
+    </a>
+    <a href="../contact.html" class="bottom-nav-item">
+      <i class="fa-solid fa-envelope"></i>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/bot.js" defer></script>
+</body>
+</html>

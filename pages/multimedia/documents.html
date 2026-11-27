@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consultez et téléchargez les documents de La Synagogue de la Réconciliation de Jésus-Christ parmi les Nations.">
+  <title>Documents | Multimédia — La Synagogue de la Réconciliation</title>
+
+  <link rel="manifest" href="../../manifest.json">
+  <meta name="theme-color" content="#001638">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/multimedia.css">
+  <link rel="stylesheet" href="../../css/documents.css">
+  <link rel="stylesheet" href="../../css/bot2.css">
+</head>
+<body data-page="documents">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="../../Index.html" class="logo" aria-label="Accueil">
+        <img src="../../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <div class="logo-text">
+          <span class="logo-title">La Synagogue</span>
+          <span class="logo-subtitle">Des Nations</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="../../Index.html" class="nav-link">Accueil</a>
+        <a href="../a-propos.html" class="nav-link">L'Église</a>
+        <a href="../programme.html" class="nav-link">Programmes</a>
+
+        <div class="dropdown-desktop">
+          <a href="../communaute/index.html" class="nav-link dropdown-toggle">
+            Communauté <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="../communaute/louange.html"><i class="fa-solid fa-music"></i> Louange</a>
+            <a href="../communaute/jeunes.html"><i class="fa-solid fa-user-graduate"></i> Jeunesse</a>
+            <a href="../communaute/intercession.html"><i class="fa-solid fa-hands-praying"></i> Intercession</a>
+            <a href="../communaute/ecodim.html"><i class="fa-solid fa-child-reaching"></i> Ecodim</a>
+            <a href="../communaute/securite-accueil.html"><i class="fa-solid fa-shield-heart"></i> Sécurité &amp; Accueil</a>
+            <a href="../communaute/audiovisuel.html"><i class="fa-solid fa-video"></i> Audiovisuel</a>
+          </div>
+        </div>
+
+        <a href="index.html" class="nav-link active">Médias</a>
+        <a href="../pour-vous.html" class="nav-link">Pour vous</a>
+        <a href="../contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="direct.html" class="live-badge-btn" title="Suivre le culte en direct">
+          <span class="live-pulse"></span>
+          <span>LIVE</span>
+        </a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Changer de thème">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sideMenu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU MOBILE -->
+  <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
+  <aside id="sideMenu" class="side-menu" aria-hidden="true">
+    <div class="side-menu-header">
+      <div class="drawer-logo">
+        <img src="../../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <span>La Synagogue de la Réconciliation</span>
+      </div>
+      <button id="closeMenu" class="close-menu" type="button" aria-label="Fermer le menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" aria-label="Menu mobile">
+      <a href="../a-propos.html"><i class="fa-solid fa-church"></i><span>L'Église &amp; Vision</span></a>
+
+      <button id="multimediaToggle" class="community-toggle open" type="button" aria-expanded="true" aria-controls="multimediaSubmenu">
+        <span><i class="fa-solid fa-photo-film"></i>Multimédia</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="multimediaSubmenu" class="community-submenu open">
+        <a href="index.html"><i class="fa-solid fa-photo-film"></i>Accueil multimédia</a>
+        <a href="direct.html"><i class="fa-solid fa-tower-broadcast"></i>Direct</a>
+        <a href="photos.html"><i class="fa-solid fa-images"></i>Photos</a>
+        <a href="videos.html"><i class="fa-solid fa-video"></i>Vidéos</a>
+        <a href="documents.html" class="active" aria-current="page"><i class="fa-solid fa-file-pdf"></i>Documents</a>
+      </div>
+
+      <button id="communityToggle" class="community-toggle" type="button" aria-expanded="false" aria-controls="communitySubmenu">
+        <span><i class="fa-solid fa-globe"></i>Départements &amp; Œuvres</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="communitySubmenu" class="community-submenu">
+        <a href="../communaute/index.html"><i class="fa-solid fa-users"></i>Toutes les communautés</a>
+        <a href="../communaute/louange.html"><i class="fa-solid fa-music"></i>Louange</a>
+        <a href="../communaute/jeunes.html"><i class="fa-solid fa-user-graduate"></i>Jeunesse Globale</a>
+        <a href="../communaute/intercession.html"><i class="fa-solid fa-hands-praying"></i>Intercession</a>
+        <a href="../communaute/ecodim.html"><i class="fa-solid fa-child-reaching"></i>Ecodim</a>
+        <a href="../communaute/securite-accueil.html"><i class="fa-solid fa-shield-heart"></i>Sécurité &amp; Accueil</a>
+        <a href="../communaute/audiovisuel.html"><i class="fa-solid fa-video"></i>Audiovisuel</a>
+      </div>
+
+      <button id="ayloSidebarToggle" class="community-toggle aylo-sidebar-toggle" type="button" role="switch" aria-checked="true" aria-label="Activer ou désactiver Aylo">
+        <span><i class="fa-solid fa-robot"></i>Assistant Aylo</span>
+        <span id="ayloSidebarStatus" class="aylo-toggle-state">Activé</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+    <!-- HERO -->
+    <section class="media-hero" style="background-image: url('../../images/01.jpg');">
+      <div class="media-hero-overlay"></div>
+      <div class="container media-hero-content">
+        <span class="section-badge-sub">Multimédia</span>
+        <h1>Nos <span>documents</span></h1>
+        <p>
+          Retrouvez les documents, enseignements, programmes et ressources de l'Église.
+        </p>
+      </div>
+    </section>
+
+    <!-- SOUS-NAVIGATION MULTIMÉDIA -->
+    <section class="docs-subnav-bar">
+      <div class="container">
+        <nav class="docs-subnav-links" aria-label="Navigation multimédia">
+          <a href="index.html" class="docs-subnav-link">
+            <i class="fa-solid fa-photo-film"></i>
+            <span>Multimédia</span>
+          </a>
+          <a href="photos.html" class="docs-subnav-link">
+            <i class="fa-solid fa-images"></i>
+            <span>Photos</span>
+          </a>
+          <a href="videos.html" class="docs-subnav-link">
+            <i class="fa-solid fa-video"></i>
+            <span>Vidéos</span>
+          </a>
+          <a href="documents.html" class="docs-subnav-link active" aria-current="page">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>Documents</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION & FILTRES -->
+    <section class="section media-section docs-filter-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge-sub"><i class="fa-solid fa-book-open"></i> Bibliothèque</span>
+          <h2>Une bibliothèque à votre <span>disposition</span></h2>
+          <p>
+            Consultez nos ressources spirituelles et administratives depuis votre téléphone, votre tablette ou votre ordinateur.
+          </p>
+        </div>
+
+        <div class="docs-filters-bar">
+          <div class="docs-filter-group">
+            <label for="documentYear">Année</label>
+            <select id="documentYear" name="documentYear">
+              <option value="all">Toutes les années</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+            </select>
+          </div>
+
+          <div class="docs-filter-group">
+            <label for="documentCategory">Catégorie</label>
+            <select id="documentCategory" name="documentCategory">
+              <option value="all">Toutes les catégories</option>
+              <option value="enseignement">Enseignements</option>
+              <option value="predication">Prédications</option>
+              <option value="programme">Programmes</option>
+              <option value="etude-biblique">Études bibliques</option>
+              <option value="administratif">Administratif</option>
+              <option value="autre">Autres documents</option>
+            </select>
+          </div>
+
+          <button type="button" id="resetDocumentFilters" class="btn btn-outline-gold">
+            <i class="fa-solid fa-rotate-left"></i> Réinitialiser
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHIVES 2026 -->
+    <section class="section media-section media-section-alt document-archive" data-year-section="2026">
+      <div class="container">
+        <div class="docs-year-heading">
+          <span class="section-badge-sub">Archives</span>
+          <h2>2026</h2>
+        </div>
+
+        <div class="docs-grid">
+          <article class="docs-card document-card" data-year="2026" data-category="enseignement">
+            <div class="docs-card-top">
+              <div class="docs-icon"><i class="fa-solid fa-file-pdf"></i></div>
+              <span class="docs-category">Enseignement</span>
+            </div>
+
+            <h3>Grandir dans la foi</h3>
+            <p>Support d'enseignement biblique destiné à l'édification des fidèles.</p>
+
+            <div class="docs-meta">
+              <span><i class="fa-regular fa-calendar"></i> 2026</span>
+              <span><i class="fa-solid fa-file-pdf"></i> PDF</span>
+            </div>
+
+            <div class="docs-actions">
+              <button type="button" class="btn btn-gold document-read" data-document-title="Grandir dans la foi" data-document-url="">
+                <i class="fa-solid fa-book-open"></i> Lire
+              </button>
+              <a href="#" class="docs-action-link document-download" data-document-title="Grandir dans la foi" data-document-url="">
+                <i class="fa-solid fa-download"></i> Télécharger
+              </a>
+              <button type="button" class="docs-action-link document-share" data-title="Grandir dans la foi" data-url="">
+                <i class="fa-solid fa-share-nodes"></i> Partager
+              </button>
+            </div>
+          </article>
+
+          <article class="docs-card document-card" data-year="2026" data-category="programme">
+            <div class="docs-card-top">
+              <div class="docs-icon"><i class="fa-solid fa-file-pdf"></i></div>
+              <span class="docs-category">Programme</span>
+            </div>
+
+            <h3>Programme des activités</h3>
+            <p>Calendrier des activités et rendez-vous de l'Église.</p>
+
+            <div class="docs-meta">
+              <span><i class="fa-regular fa-calendar"></i> 2026</span>
+              <span><i class="fa-solid fa-file-pdf"></i> PDF</span>
+            </div>
+
+            <div class="docs-actions">
+              <button type="button" class="btn btn-gold document-read" data-document-title="Programme des activités" data-document-url="">
+                <i class="fa-solid fa-book-open"></i> Lire
+              </button>
+              <a href="#" class="docs-action-link document-download" data-document-title="Programme des activités" data-document-url="">
+                <i class="fa-solid fa-download"></i> Télécharger
+              </a>
+              <button type="button" class="docs-action-link document-share" data-title="Programme des activités" data-url="">
+                <i class="fa-solid fa-share-nodes"></i> Partager
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div id="documentsNoResults" class="docs-no-result" hidden>
+          <i class="fa-solid fa-file-circle-xmark"></i>
+          <h3>Aucun document trouvé</h3>
+          <p>Aucun document ne correspond aux filtres sélectionnés.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section media-cta-section">
+      <div class="container">
+        <div class="media-cta-box">
+          <div>
+            <span class="section-badge-sub">Ressources</span>
+            <h2>Besoin d'un document ou d'une <span>précision</span> ?</h2>
+            <p>
+              Contactez notre équipe pour toute demande relative aux enseignements, programmes ou documents officiels.
+            </p>
+          </div>
+          <a href="../contact.html?sujet=documents" class="btn btn-gold">
+            Nous contacter <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="../../images/logo.jpg" alt="Logo">
+          <div>
+            <h4>La Synagogue de la Réconciliation</h4>
+            <span>Jésus-Christ parmi les Nations</span>
+          </div>
+        </div>
+        <p>Une station de grâce et de vérité établie pour élever les nations dans la crainte de Dieu et l'amour fraternel.</p>
+      </div>
+
+      <div class="footer-links-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="../../Index.html">Accueil</a></li>
+          <li><a href="../a-propos.html">L'Église</a></li>
+          <li><a href="../programme.html">Programmes</a></li>
+          <li><a href="index.html">Multimédia</a></li>
+          <li><a href="../pour-vous.html">Pour vous</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social-col">
+        <h5>Restons Connectés</h5>
+        <p>Suivez nos diffusions et actualités mondiales :</p>
+        <div class="footer-social-icons">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p>&copy; <span id="currentYear">2026</span> La Synagogue de la Réconciliation. Tous droits réservés.</p>
+        <p class="design-credit">Plateforme PWA Internationale</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NAVIGATION MOBILE BASSE (4 ONGLETS) -->
+  <nav class="bottom-nav" aria-label="Navigation mobile">
+    <a href="../../Index.html" class="bottom-nav-item">
+      <i class="fa-solid fa-house-chimney"></i>
+      <span>Accueil</span>
+    </a>
+    <a href="../pour-vous.html" class="bottom-nav-item">
+      <i class="fa-solid fa-heart"></i>
+      <span>Pour vous</span>
+    </a>
+    <a href="../programme.html" class="bottom-nav-item">
+      <i class="fa-solid fa-calendar-check"></i>
+      <span>Programme</span>
+    </a>
+    <a href="../contact.html" class="bottom-nav-item">
+      <i class="fa-solid fa-envelope"></i>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/bot.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const currentYear = document.getElementById("currentYear");
+      if (currentYear) {
+        currentYear.textContent = new Date().getFullYear();
+      }
+
+      const yearFilter = document.getElementById("documentYear");
+      const categoryFilter = document.getElementById("documentCategory");
+      const resetButton = document.getElementById("resetDocumentFilters");
+      const noResults = document.getElementById("documentsNoResults");
+      const documents = [...document.querySelectorAll(".document-card")];
+      const yearSections = [...document.querySelectorAll("[data-year-section]")];
+
+      function filterDocuments() {
+        const selectedYear = yearFilter ? yearFilter.value : "all";
+        const selectedCategory = categoryFilter ? categoryFilter.value : "all";
+        let visibleDocuments = 0;
+
+        documents.forEach(documentCard => {
+          const documentYear = documentCard.dataset.year || "";
+          const documentCategory = documentCard.dataset.category || "";
+
+          const yearMatch = selectedYear === "all" || documentYear === selectedYear;
+          const categoryMatch = selectedCategory === "all" || documentCategory === selectedCategory;
+
+          const shouldShow = yearMatch && categoryMatch;
+          documentCard.hidden = !shouldShow;
+
+          if (shouldShow) {
+            visibleDocuments++;
+          }
+        });
+
+        yearSections.forEach(section => {
+          const visibleCards = section.querySelectorAll(".document-card:not([hidden])");
+          section.hidden = visibleCards.length === 0;
+        });
+
+        if (noResults) {
+          noResults.hidden = visibleDocuments !== 0;
+        }
+      }
+
+      if (yearFilter) {
+        yearFilter.addEventListener("change", filterDocuments);
+      }
+
+      if (categoryFilter) {
+        categoryFilter.addEventListener("change", filterDocuments);
+      }
+
+      if (resetButton) {
+        resetButton.addEventListener("click", () => {
+          if (yearFilter) yearFilter.value = "all";
+          if (categoryFilter) categoryFilter.value = "all";
+          filterDocuments();
+        });
+      }
+
+      document.querySelectorAll(".document-read").forEach(button => {
+        button.addEventListener("click", () => {
+          const documentUrl = button.dataset.documentUrl;
+          if (documentUrl) {
+            window.open(documentUrl, "_blank", "noopener,noreferrer");
+          } else {
+            console.log("Document à connecter :", button.dataset.documentTitle);
+          }
+        });
+      });
+
+      document.querySelectorAll(".document-download").forEach(link => {
+        link.addEventListener("click", event => {
+          const documentUrl = link.dataset.documentUrl;
+          if (!documentUrl) {
+            event.preventDefault();
+            console.log("Lien de téléchargement à connecter :", link.dataset.documentTitle);
+          }
+        });
+      });
+
+      document.querySelectorAll(".document-share").forEach(button => {
+        button.addEventListener("click", async () => {
+          const title = button.dataset.title || "Document";
+          const url = button.dataset.url || window.location.href;
+
+          if (navigator.share) {
+            try {
+              await navigator.share({
+                title,
+                text: "Découvrez ce document de La Synagogue de la Réconciliation.",
+                url
+              });
+            } catch (error) {
+              if (error.name !== "AbortError") {
+                console.error("Erreur de partage :", error);
+              }
+            }
+            return;
+          }
+
+          try {
+            await navigator.clipboard.writeText(url);
+            alert("Lien du document copié.");
+          } catch (error) {
+            alert("Impossible de copier le lien.");
+          }
+        });
+      });
+
+      filterDocuments();
+    });
+  </script>
+</body>
+</html>

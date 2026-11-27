@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvrez les photos, vidéos, directs et documents de La Synagogue de la Réconciliation de Jésus-Christ parmi les Nations.">
+  <title>Multimédia — La Synagogue de la Réconciliation</title>
+
+  <link rel="manifest" href="../../manifest.json">
+  <meta name="theme-color" content="#001638">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/multimedia.css">
+  <link rel="stylesheet" href="../../css/bot2.css">
+</head>
+<body data-page="multimedia">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="../../Index.html" class="logo" aria-label="Accueil">
+        <img src="../../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <div class="logo-text">
+          <span class="logo-title">La Synagogue</span>
+          <span class="logo-subtitle">Des Nations</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="../../Index.html" class="nav-link">Accueil</a>
+        <a href="../a-propos.html" class="nav-link">L'Église</a>
+        <a href="../programme.html" class="nav-link">Programmes</a>
+
+        <div class="dropdown-desktop">
+          <a href="../communaute/index.html" class="nav-link dropdown-toggle">
+            Communauté <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="../communaute/louange.html"><i class="fa-solid fa-music"></i> Louange</a>
+            <a href="../communaute/jeunes.html"><i class="fa-solid fa-user-graduate"></i> Jeunesse</a>
+            <a href="../communaute/intercession.html"><i class="fa-solid fa-hands-praying"></i> Intercession</a>
+            <a href="../communaute/ecodim.html"><i class="fa-solid fa-child-reaching"></i> Ecodim</a>
+            <a href="../communaute/securite-accueil.html"><i class="fa-solid fa-shield-heart"></i> Sécurité &amp; Accueil</a>
+            <a href="../communaute/audiovisuel.html"><i class="fa-solid fa-video"></i> Audiovisuel</a>
+          </div>
+        </div>
+
+        <a href="index.html" class="nav-link active" aria-current="page">Médias</a>
+        <a href="../pour-vous.html" class="nav-link">Pour vous</a>
+        <a href="../contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="direct.html" class="live-badge-btn" title="Suivre le culte en direct">
+          <span class="live-pulse"></span>
+          <span>LIVE</span>
+        </a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Changer de thème">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sideMenu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU MOBILE -->
+  <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
+  <aside id="sideMenu" class="side-menu" aria-hidden="true">
+    <div class="side-menu-header">
+      <div class="drawer-logo">
+        <img src="../../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <span>La Synagogue de la Réconciliation</span>
+      </div>
+      <button id="closeMenu" class="close-menu" type="button" aria-label="Fermer le menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" aria-label="Menu mobile">
+      <a href="../a-propos.html"><i class="fa-solid fa-church"></i><span>L'Église &amp; Vision</span></a>
+
+      <button id="multimediaToggle" class="community-toggle open" type="button" aria-expanded="true" aria-controls="multimediaSubmenu">
+        <span><i class="fa-solid fa-photo-film"></i>Multimédia</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="multimediaSubmenu" class="community-submenu open">
+        <a href="index.html" class="active" aria-current="page"><i class="fa-solid fa-photo-film"></i>Accueil multimédia</a>
+        <a href="direct.html"><i class="fa-solid fa-tower-broadcast"></i>Direct</a>
+        <a href="photos.html"><i class="fa-solid fa-images"></i>Photos</a>
+        <a href="videos.html"><i class="fa-solid fa-video"></i>Vidéos</a>
+        <a href="documents.html"><i class="fa-solid fa-file-pdf"></i>Documents</a>
+      </div>
+
+      <button id="communityToggle" class="community-toggle" type="button" aria-expanded="false" aria-controls="communitySubmenu">
+        <span><i class="fa-solid fa-globe"></i>Départements &amp; Œuvres</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="communitySubmenu" class="community-submenu">
+        <a href="../communaute/index.html"><i class="fa-solid fa-users"></i>Toutes les communautés</a>
+        <a href="../communaute/louange.html"><i class="fa-solid fa-music"></i>Louange</a>
+        <a href="../communaute/jeunes.html"><i class="fa-solid fa-user-graduate"></i>Jeunesse Globale</a>
+        <a href="../communaute/intercession.html"><i class="fa-solid fa-hands-praying"></i>Intercession</a>
+        <a href="../communaute/ecodim.html"><i class="fa-solid fa-child-reaching"></i>Ecodim</a>
+        <a href="../communaute/securite-accueil.html"><i class="fa-solid fa-shield-heart"></i>Sécurité &amp; Accueil</a>
+        <a href="../communaute/audiovisuel.html"><i class="fa-solid fa-video"></i>Audiovisuel</a>
+      </div>
+
+      <button id="ayloSidebarToggle" class="community-toggle aylo-sidebar-toggle" type="button" role="switch" aria-checked="true" aria-label="Activer ou désactiver Aylo">
+        <span><i class="fa-solid fa-robot"></i>Assistant Aylo</span>
+        <span id="ayloSidebarStatus" class="aylo-toggle-state">Activé</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+    <!-- HERO -->
+    <section class="media-hero" style="background-image: url('../../images/01.jpg');">
+      <div class="media-hero-overlay"></div>
+      <div class="container media-hero-content">
+        <span class="section-badge-sub">Multimédia</span>
+        <h1>Notre bibliothèque <span>multimédia</span></h1>
+        <p>
+          Retrouvez les moments forts de la vie de l'Église, nos enseignements, nos célébrations et nos ressources spirituelles.
+        </p>
+      </div>
+    </section>
+
+    <!-- SOUS-NAVIGATION MULTIMÉDIA -->
+    <section class="section media-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge-sub">Explorez</span>
+          <h2>Tout notre contenu au même <span>endroit</span></h2>
+          <p>
+            Photos, vidéos, directs et documents : découvrez les ressources mises à votre disposition par l'Église.
+          </p>
+        </div>
+
+        <div class="media-hub-grid">
+          <a href="photos.html" class="media-hub-card">
+            <div class="media-hub-icon"><i class="fa-solid fa-images"></i></div>
+            <h3>Photos</h3>
+            <p>Retrouvez les images des cultes, événements et différents moments de la vie de l'Église.</p>
+            <span class="media-hub-link">Voir les photos <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a href="videos.html" class="media-hub-card">
+            <div class="media-hub-icon"><i class="fa-solid fa-video"></i></div>
+            <h3>Vidéos</h3>
+            <p>Revivez les prédications, enseignements, cultes et autres moments importants.</p>
+            <span class="media-hub-link">Voir les vidéos <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a href="direct.html" class="media-hub-card">
+            <div class="media-hub-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+            <h3>Direct</h3>
+            <p>Retrouvez les diffusions en direct de nos cultes et événements lorsque ceux-ci sont disponibles.</p>
+            <span class="media-hub-link">Voir le direct <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a href="documents.html" class="media-hub-card">
+            <div class="media-hub-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <h3>Documents</h3>
+            <p>Consultez et téléchargez les documents, programmes, enseignements et ressources de l'Église.</p>
+            <span class="media-hub-link">Voir les documents <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DERNIÈRES PUBLICATIONS -->
+    <section class="section media-section media-section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge-sub">Actualités Multimédia</span>
+          <h2>Dernières <span>publications</span></h2>
+          <p>Les dernières ressources publiées dans notre bibliothèque multimédia.</p>
+        </div>
+
+        <div class="media-latest-grid">
+          <article class="media-latest-card">
+            <div class="media-latest-thumb">
+              <img src="../../images/01.jpg" alt="Galerie photo de la communauté" loading="lazy">
+              <span class="media-latest-badge">Photos</span>
+            </div>
+            <div class="media-latest-body">
+              <span class="media-latest-date">À venir</span>
+              <h3>Galerie photo</h3>
+              <p>Les prochaines photos de la vie de l'Église seront disponibles ici.</p>
+              <a href="photos.html" class="media-latest-link">
+                Découvrir <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="media-latest-card">
+            <div class="media-latest-thumb">
+              <img src="../../images/02.jpg" alt="Prédications et vidéos de l'Église" loading="lazy">
+              <span class="media-latest-badge">Vidéos</span>
+            </div>
+            <div class="media-latest-body">
+              <span class="media-latest-date">À venir</span>
+              <h3>Nouvelle vidéo</h3>
+              <p>Les prochaines prédications et vidéos seront publiées ici.</p>
+              <a href="videos.html" class="media-latest-link">
+                Voir les vidéos <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="media-latest-card">
+            <div class="media-latest-thumb">
+              <img src="../../images/01.jpg" alt="Programmes et documents téléchargeables" loading="lazy">
+              <span class="media-latest-badge">Documents</span>
+            </div>
+            <div class="media-latest-body">
+              <span class="media-latest-date">À venir</span>
+              <h3>Nouvelle ressource</h3>
+              <p>Retrouvez prochainement nos programmes et documents disponibles.</p>
+              <a href="documents.html" class="media-latest-link">
+                Consulter <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- YOUTUBE -->
+    <section class="section media-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge-sub">Notre Chaîne</span>
+          <h2>Retrouvez-nous sur <span>YouTube</span></h2>
+          <p>
+            Nos prédications, cultes et enseignements pourront également être retrouvés sur notre chaîne YouTube officielle.
+          </p>
+        </div>
+
+        <div class="media-yt-box">
+          <div class="media-yt-content">
+            <div class="media-yt-icon">
+              <i class="fa-brands fa-youtube"></i>
+            </div>
+            <h3>La Synagogue de la Réconciliation</h3>
+            <p>
+              Suivez nos publications vidéo et ne manquez aucun des enseignements et moments importants de la vie de l'Église.
+            </p>
+            <a href="#" class="btn btn-gold">
+              <i class="fa-brands fa-youtube"></i> Visiter notre chaîne
+            </a>
+          </div>
+
+          <div class="media-yt-visual">
+            <i class="fa-brands fa-youtube"></i>
+            <span>Chaîne YouTube Officielle</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section media-cta-section">
+      <div class="container">
+        <div class="media-cta-box">
+          <div>
+            <span class="section-badge-sub">Une question ?</span>
+            <h2>Vous souhaitez en savoir <span>plus</span> ?</h2>
+            <p>
+              Pour toute question concernant nos activités, nos programmes ou nos ressources multimédia, n'hésitez pas à nous contacter.
+            </p>
+          </div>
+          <a href="../contact.html" class="btn btn-gold">
+            Nous contacter <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="../../images/logo.jpg" alt="Logo">
+          <div>
+            <h4>La Synagogue de la Réconciliation</h4>
+            <span>Jésus-Christ parmi les Nations</span>
+          </div>
+        </div>
+        <p>Une station de grâce et de vérité établie pour élever les nations dans la crainte de Dieu et l'amour fraternel.</p>
+      </div>
+
+      <div class="footer-links-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="../../Index.html">Accueil</a></li>
+          <li><a href="../a-propos.html">L'Église</a></li>
+          <li><a href="../programme.html">Programmes</a></li>
+          <li><a href="index.html">Multimédia</a></li>
+          <li><a href="../pour-vous.html">Pour vous</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social-col">
+        <h5>Restons Connectés</h5>
+        <p>Suivez nos diffusions et actualités mondiales :</p>
+        <div class="footer-social-icons">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p>&copy; <span class="current-year">2026</span> La Synagogue de la Réconciliation. Tous droits réservés.</p>
+        <p class="design-credit">Plateforme PWA Internationale</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NAVIGATION MOBILE BASSE (4 ONGLETS) -->
+  <nav class="bottom-nav" aria-label="Navigation mobile">
+    <a href="../../Index.html" class="bottom-nav-item">
+      <i class="fa-solid fa-house-chimney"></i>
+      <span>Accueil</span>
+    </a>
+    <a href="../pour-vous.html" class="bottom-nav-item">
+      <i class="fa-solid fa-heart"></i>
+      <span>Pour vous</span>
+    </a>
+    <a href="../programme.html" class="bottom-nav-item">
+      <i class="fa-solid fa-calendar-check"></i>
+      <span>Programme</span>
+    </a>
+    <a href="../contact.html" class="bottom-nav-item">
+      <i class="fa-solid fa-envelope"></i>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/bot.js" defer></script>
+</body>
+</html>

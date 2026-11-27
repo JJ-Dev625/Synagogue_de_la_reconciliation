@@ -1,0 +1,327 @@
+/* =========================================================
+   PAGE DIRECT — COMPLÉMENT DE STYLE.CSS & MULTIMEDIA.CSS
+========================================================= */
+
+.direct-subnav-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+}
+
+.direct-subnav-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.direct-subnav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.direct-subnav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--text-light);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.direct-subnav-link:hover,
+.direct-subnav-link.active {
+  background: var(--blue-deep);
+  color: var(--gold-light);
+  border-color: rgba(212, 175, 55, .45);
+}
+
+/* ---------- Shell lecteur principal ---------- */
+.direct-player-shell {
+  max-width: 920px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #001638 0%, #000f29 100%);
+  color: #fff;
+  border: 1px solid rgba(212, 175, 55, .45);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.direct-player-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 22px;
+  background: rgba(0, 11, 28, .78);
+  border-bottom: 1px solid rgba(212, 175, 55, .25);
+}
+
+.direct-status-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.direct-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  border: 1px solid rgba(212, 175, 55, .42);
+  background: rgba(212, 175, 55, .14);
+  color: #f3d98b;
+}
+
+.direct-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f3d98b;
+}
+
+.direct-status-pill.is-live .direct-status-dot {
+  background: #ef4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, .25);
+}
+
+.direct-stream-label {
+  font-size: .85rem;
+  color: rgba(255, 255, 255, .78);
+}
+
+.direct-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, .38);
+  background: rgba(255, 255, 255, .06);
+  color: #f3d98b;
+  font-family: inherit;
+  font-size: .84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.direct-share-btn:hover {
+  background: #d4af37;
+  color: #000f29;
+  border-color: #d4af37;
+}
+
+/* ---------- Zone lecteur / veille ---------- */
+.direct-frame-box {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: #000a1c;
+  overflow: hidden;
+}
+
+.direct-standby {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px;
+}
+
+.direct-standby-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  opacity: .28;
+}
+
+.direct-standby-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0, 22, 56, .65) 0%, rgba(0, 10, 28, .92) 100%);
+}
+
+.direct-standby-content {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+}
+
+.direct-standby-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: rgba(212, 175, 55, .15);
+  color: #f3d98b;
+  border: 1px solid rgba(212, 175, 55, .45);
+  font-size: 1.4rem;
+}
+
+.direct-standby-content h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.direct-standby-content p {
+  font-size: .92rem;
+  color: rgba(255, 255, 255, .85);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.direct-standby-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.direct-embed-wrapper,
+.direct-embed-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* ---------- Pied du lecteur ---------- */
+.direct-player-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 22px;
+  background: rgba(0, 11, 28, .85);
+  border-top: 1px solid rgba(212, 175, 55, .25);
+}
+
+.direct-player-footer h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.direct-player-footer p {
+  font-size: .88rem;
+  color: rgba(255, 255, 255, .78);
+  margin: 0;
+}
+
+/* ---------- Cartes d'accompagnement ---------- */
+.direct-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.direct-info-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 22px;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
+}
+
+.direct-info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(212, 175, 55, .45);
+}
+
+.direct-info-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(212, 175, 55, .14);
+  color: var(--gold);
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+}
+
+.direct-info-card h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.direct-info-card p {
+  color: var(--text-light);
+  font-size: .9rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.direct-info-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--blue-light);
+}
+
+.direct-info-card:hover .direct-info-link {
+  color: var(--gold);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 850px) {
+  .direct-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .direct-player-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 650px) {
+  .direct-player-top,
+  .direct-player-footer {
+    padding: 14px 16px;
+  }
+
+  .direct-standby-actions .btn,
+  .direct-player-footer .btn {
+    width: 100%;
+  }
+}
+
+

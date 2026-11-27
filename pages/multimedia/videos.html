@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Retrouvez les prédications, enseignements, événements et directs de La Synagogue de la Réconciliation de Jésus-Christ parmi les Nations.">
+  <title>Vidéos | Multimédia — La Synagogue de la Réconciliation</title>
+
+  <link rel="manifest" href="../../manifest.json">
+  <meta name="theme-color" content="#001638">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/multimedia.css">
+  <link rel="stylesheet" href="../../css/videos.css">
+  <link rel="stylesheet" href="../../css/bot2.css">
+</head>
+<body data-page="videos">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="../../Index.html" class="logo" aria-label="Accueil">
+        <img src="../../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <div class="logo-text">
+          <span class="logo-title">La Synagogue</span>
+          <span class="logo-subtitle">Des Nations</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="../../Index.html" class="nav-link">Accueil</a>
+        <a href="../a-propos.html" class="nav-link">L'Église</a>
+        <a href="../programme.html" class="nav-link">Programmes</a>
+
+        <div class="dropdown-desktop">
+          <a href="../communaute/index.html" class="nav-link dropdown-toggle">
+            Communauté <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="../communaute/louange.html"><i class="fa-solid fa-music"></i> Louange</a>
+            <a href="../communaute/jeunes.html"><i class="fa-solid fa-user-graduate"></i> Jeunesse</a>
+            <a href="../communaute/intercession.html"><i class="fa-solid fa-hands-praying"></i> Intercession</a>
+            <a href="../communaute/ecodim.html"><i class="fa-solid fa-child-reaching"></i> Ecodim</a>
+            <a href="../communaute/securite-accueil.html"><i class="fa-solid fa-shield-heart"></i> Sécurité &amp; Accueil</a>
+            <a href="../communaute/audiovisuel.html"><i class="fa-solid fa-video"></i> Audiovisuel</a>
+          </div>
+        </div>
+
+        <a href="index.html" class="nav-link active">Médias</a>
+        <a href="../pour-vous.html" class="nav-link">Pour vous</a>
+        <a href="../contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="direct.html" class="live-badge-btn" title="Suivre le culte en direct">
+          <span class="live-pulse"></span>
+          <span>LIVE</span>
+        </a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Changer de thème">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sideMenu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU MOBILE -->
+  <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
+  <aside id="sideMenu" class="side-menu" aria-hidden="true">
+    <div class="side-menu-header">
+      <div class="drawer-logo">
+        <img src="../../images/logo.jpg" alt="Logo La Synagogue de la Réconciliation">
+        <span>La Synagogue de la Réconciliation</span>
+      </div>
+      <button id="closeMenu" class="close-menu" type="button" aria-label="Fermer le menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" aria-label="Menu mobile">
+      <a href="../a-propos.html"><i class="fa-solid fa-church"></i><span>L'Église &amp; Vision</span></a>
+
+      <button id="multimediaToggle" class="community-toggle open" type="button" aria-expanded="true" aria-controls="multimediaSubmenu">
+        <span><i class="fa-solid fa-photo-film"></i>Multimédia</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="multimediaSubmenu" class="community-submenu open">
+        <a href="index.html"><i class="fa-solid fa-photo-film"></i>Accueil multimédia</a>
+        <a href="direct.html"><i class="fa-solid fa-tower-broadcast"></i>Direct</a>
+        <a href="photos.html"><i class="fa-solid fa-images"></i>Photos</a>
+        <a href="videos.html" class="active" aria-current="page"><i class="fa-solid fa-video"></i>Vidéos</a>
+        <a href="documents.html"><i class="fa-solid fa-file-pdf"></i>Documents</a>
+      </div>
+
+      <button id="communityToggle" class="community-toggle" type="button" aria-expanded="false" aria-controls="communitySubmenu">
+        <span><i class="fa-solid fa-globe"></i>Départements &amp; Œuvres</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div id="communitySubmenu" class="community-submenu">
+        <a href="../communaute/index.html"><i class="fa-solid fa-users"></i>Toutes les communautés</a>
+        <a href="../communaute/louange.html"><i class="fa-solid fa-music"></i>Louange</a>
+        <a href="../communaute/jeunes.html"><i class="fa-solid fa-user-graduate"></i>Jeunesse Globale</a>
+        <a href="../communaute/intercession.html"><i class="fa-solid fa-hands-praying"></i>Intercession</a>
+        <a href="../communaute/ecodim.html"><i class="fa-solid fa-child-reaching"></i>Ecodim</a>
+        <a href="../communaute/securite-accueil.html"><i class="fa-solid fa-shield-heart"></i>Sécurité &amp; Accueil</a>
+        <a href="../communaute/audiovisuel.html"><i class="fa-solid fa-video"></i>Audiovisuel</a>
+      </div>
+
+      <button id="ayloSidebarToggle" class="community-toggle aylo-sidebar-toggle" type="button" role="switch" aria-checked="true" aria-label="Activer ou désactiver Aylo">
+        <span><i class="fa-solid fa-robot"></i>Assistant Aylo</span>
+        <span id="ayloSidebarStatus" class="aylo-toggle-state">Activé</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+    <!-- HERO -->
+    <section class="media-hero" style="background-image: url('../../images/01.jpg');">
+      <div class="media-hero-overlay"></div>
+      <div class="container media-hero-content">
+        <span class="section-badge-sub">Multimédia</span>
+        <h1>Nos <span>vidéos</span></h1>
+        <p>
+          Retrouvez les prédications, enseignements, événements et moments forts de la vie de l'Église.
+        </p>
+      </div>
+    </section>
+
+    <!-- SOUS-NAVIGATION MULTIMÉDIA -->
+    <section class="videos-subnav-bar">
+      <div class="container">
+        <nav class="videos-subnav-links" aria-label="Navigation multimédia">
+          <a href="index.html" class="videos-subnav-link">
+            <i class="fa-solid fa-photo-film"></i>
+            <span>Multimédia</span>
+          </a>
+          <a href="photos.html" class="videos-subnav-link">
+            <i class="fa-solid fa-images"></i>
+            <span>Photos</span>
+          </a>
+          <a href="videos.html" class="videos-subnav-link active" aria-current="page">
+            <i class="fa-solid fa-video"></i>
+            <span>Vidéos</span>
+          </a>
+          <a href="documents.html" class="videos-subnav-link">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>Documents</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- DIRECT -->
+    <section id="direct" class="section media-section videos-live-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge-sub"><i class="fa-solid fa-circle"></i> En direct</span>
+          <h2>Suivez nos cultes en <span>direct</span></h2>
+          <p>
+            Retrouvez ici les diffusions en direct de nos cultes et grands événements.
+          </p>
+        </div>
+
+        <div class="videos-live-card">
+          <div class="videos-live-icon">
+            <i class="fa-solid fa-tower-broadcast"></i>
+          </div>
+
+          <span class="videos-live-pill">
+            <i class="fa-solid fa-circle"></i> DIRECT
+          </span>
+
+          <h3>Prochain direct</h3>
+          <p>Le lecteur du direct sera intégré ici.</p>
+
+          <a href="#" class="btn btn-gold" data-action="live">
+            <i class="fa-solid fa-play"></i> Voir le direct
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTRES -->
+    <section class="section media-section media-section-alt videos-filter-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge-sub"><i class="fa-solid fa-film"></i> Archives</span>
+          <h2>Nos <span>vidéos</span></h2>
+          <p>Explorez nos différentes publications vidéo.</p>
+        </div>
+
+        <div class="videos-filters-bar">
+          <div class="videos-filter-group">
+            <label for="videoYear">Année</label>
+            <select id="videoYear" name="videoYear">
+              <option value="all">Toutes les années</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+            </select>
+          </div>
+
+          <div class="videos-filter-group">
+            <label for="videoCategory">Catégorie</label>
+            <select id="videoCategory" name="videoCategory">
+              <option value="all">Toutes les catégories</option>
+              <option value="predication">Prédications</option>
+              <option value="enseignement">Enseignements</option>
+              <option value="culte">Cultes</option>
+              <option value="jeunesse">Jeunesse</option>
+              <option value="evenement">Événements</option>
+              <option value="temoignage">Témoignages</option>
+            </select>
+          </div>
+
+          <button type="button" id="resetVideoFilters" class="btn btn-outline-gold">
+            <i class="fa-solid fa-rotate-left"></i> Réinitialiser
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDÉOS 2026 -->
+    <section class="section media-section media-section-alt video-archive" data-year-section="2026">
+      <div class="container">
+        <div class="videos-year-heading">
+          <span class="section-badge-sub">Archives</span>
+          <h2>2026</h2>
+        </div>
+
+        <div class="videos-grid">
+          <article class="videos-card video-card" data-year="2026" data-category="predication">
+            <a href="#" class="videos-thumb video-thumbnail" data-video-title="La foi qui déplace les montagnes">
+              <img src="../../images/01.jpg" alt="La foi qui déplace les montagnes" loading="lazy">
+              <span class="videos-play"><i class="fa-solid fa-play"></i></span>
+            </a>
+            <div class="videos-body">
+              <span class="videos-category">Prédication</span>
+              <h3>La foi qui déplace les montagnes</h3>
+              <p>Message biblique et temps d'édification.</p>
+              <div class="videos-meta">
+                <span><i class="fa-regular fa-calendar"></i> 2026</span>
+                <span><i class="fa-solid fa-video"></i> Vidéo</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="videos-card video-card" data-year="2026" data-category="enseignement">
+            <a href="#" class="videos-thumb video-thumbnail" data-video-title="Grandir dans la Parole">
+              <img src="../../images/02.jpg" alt="Grandir dans la Parole" loading="lazy">
+              <span class="videos-play"><i class="fa-solid fa-play"></i></span>
+            </a>
+            <div class="videos-body">
+              <span class="videos-category">Enseignement</span>
+              <h3>Grandir dans la Parole</h3>
+              <p>Un enseignement pour approfondir notre marche avec Dieu.</p>
+              <div class="videos-meta">
+                <span><i class="fa-regular fa-calendar"></i> 2026</span>
+                <span><i class="fa-solid fa-video"></i> Vidéo</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="videos-card video-card" data-year="2026" data-category="culte">
+            <a href="#" class="videos-thumb video-thumbnail" data-video-title="Culte de célébration">
+              <img src="../../images/01.jpg" alt="Culte de célébration" loading="lazy">
+              <span class="videos-play"><i class="fa-solid fa-play"></i></span>
+            </a>
+            <div class="videos-body">
+              <span class="videos-category">Culte</span>
+              <h3>Culte de célébration</h3>
+              <p>Retour en images sur un moment de communion fraternelle.</p>
+              <div class="videos-meta">
+                <span><i class="fa-regular fa-calendar"></i> 2026</span>
+                <span><i class="fa-solid fa-video"></i> Vidéo</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="videos-card video-card" data-year="2026" data-category="jeunesse">
+            <a href="#" class="videos-thumb video-thumbnail" data-video-title="La jeunesse en action">
+              <img src="../../images/02.jpg" alt="La jeunesse en action" loading="lazy">
+              <span class="videos-play"><i class="fa-solid fa-play"></i></span>
+            </a>
+            <div class="videos-body">
+              <span class="videos-category">Jeunesse</span>
+              <h3>La jeunesse en action</h3>
+              <p>Découvrez quelques moments forts du groupe des jeunes.</p>
+              <div class="videos-meta">
+                <span><i class="fa-regular fa-calendar"></i> 2026</span>
+                <span><i class="fa-solid fa-video"></i> Vidéo</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- AUCUN RÉSULTAT -->
+        <div id="noVideoResults" class="videos-no-result" hidden>
+          <i class="fa-solid fa-video-slash"></i>
+          <h3>Aucune vidéo trouvée</h3>
+          <p>Aucun contenu ne correspond aux filtres sélectionnés.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- YOUTUBE -->
+    <section class="section media-section">
+      <div class="container">
+        <div class="media-yt-box">
+          <div class="media-yt-content">
+            <div class="media-yt-icon">
+              <i class="fa-brands fa-youtube"></i>
+            </div>
+            <h3>Notre chaîne YouTube</h3>
+            <p>
+              Retrouvez nos prédications, enseignements, directs et autres contenus vidéo sur notre chaîne YouTube officielle.
+            </p>
+            <a href="#" class="btn btn-gold" target="_blank" rel="noopener noreferrer" data-action="youtube">
+              <i class="fa-brands fa-youtube"></i> Visiter notre chaîne
+            </a>
+          </div>
+
+          <div class="media-yt-visual">
+            <i class="fa-brands fa-youtube"></i>
+            <span>Chaîne YouTube Officielle</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section media-cta-section">
+      <div class="container">
+        <div class="media-cta-box">
+          <div>
+            <span class="section-badge-sub"><i class="fa-solid fa-photo-film"></i> Multimédia</span>
+            <h2>Découvrez également nos autres <span>contenus</span></h2>
+            <p>
+              Photos, vidéos et documents sont progressivement réunis dans notre bibliothèque multimédia.
+            </p>
+          </div>
+          <div class="videos-cta-actions">
+            <a href="photos.html" class="btn btn-outline-gold">
+              <i class="fa-solid fa-images"></i> Voir les photos
+            </a>
+            <a href="documents.html" class="btn btn-gold">
+              <i class="fa-solid fa-file-pdf"></i> Voir les documents
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="../../images/logo.jpg" alt="Logo">
+          <div>
+            <h4>La Synagogue de la Réconciliation</h4>
+            <span>Jésus-Christ parmi les Nations</span>
+          </div>
+        </div>
+        <p>Une station de grâce et de vérité établie pour élever les nations dans la crainte de Dieu et l'amour fraternel.</p>
+      </div>
+
+      <div class="footer-links-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="../../Index.html">Accueil</a></li>
+          <li><a href="../a-propos.html">L'Église</a></li>
+          <li><a href="../programme.html">Programmes</a></li>
+          <li><a href="index.html">Multimédia</a></li>
+          <li><a href="../pour-vous.html">Pour vous</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social-col">
+        <h5>Restons Connectés</h5>
+        <p>Suivez nos diffusions et actualités mondiales :</p>
+        <div class="footer-social-icons">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p>&copy; <span id="footerYear">2026</span> La Synagogue de la Réconciliation. Tous droits réservés.</p>
+        <p class="design-credit">Plateforme PWA Internationale</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NAVIGATION MOBILE BASSE (4 ONGLETS) -->
+  <nav class="bottom-nav" aria-label="Navigation mobile">
+    <a href="../../Index.html" class="bottom-nav-item">
+      <i class="fa-solid fa-house-chimney"></i>
+      <span>Accueil</span>
+    </a>
+    <a href="../pour-vous.html" class="bottom-nav-item">
+      <i class="fa-solid fa-heart"></i>
+      <span>Pour vous</span>
+    </a>
+    <a href="../programme.html" class="bottom-nav-item">
+      <i class="fa-solid fa-calendar-check"></i>
+      <span>Programme</span>
+    </a>
+    <a href="../contact.html" class="bottom-nav-item">
+      <i class="fa-solid fa-envelope"></i>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/bot.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const footerYear = document.getElementById("footerYear");
+      if (footerYear) {
+        footerYear.textContent = new Date().getFullYear();
+      }
+
+      const yearFilter = document.getElementById("videoYear");
+      const categoryFilter = document.getElementById("videoCategory");
+      const resetButton = document.getElementById("resetVideoFilters");
+      const videoCards = [...document.querySelectorAll(".video-card")];
+      const yearSections = [...document.querySelectorAll("[data-year-section]")];
+      const noResults = document.getElementById("noVideoResults");
+
+      function filterVideos() {
+        const selectedYear = yearFilter ? yearFilter.value : "all";
+        const selectedCategory = categoryFilter ? categoryFilter.value : "all";
+        let visibleVideos = 0;
+
+        videoCards.forEach(card => {
+          const cardYear = card.dataset.year;
+          const cardCategory = card.dataset.category;
+
+          const yearMatches = selectedYear === "all" || cardYear === selectedYear;
+          const categoryMatches = selectedCategory === "all" || cardCategory === selectedCategory;
+
+          const visible = yearMatches && categoryMatches;
+          card.hidden = !visible;
+
+          if (visible) {
+            visibleVideos++;
+          }
+        });
+
+        yearSections.forEach(section => {
+          const visibleCards = section.querySelectorAll(".video-card:not([hidden])");
+          section.hidden = visibleCards.length === 0;
+        });
+
+        if (noResults) {
+          noResults.hidden = visibleVideos !== 0;
+        }
+      }
+
+      if (yearFilter) {
+        yearFilter.addEventListener("change", filterVideos);
+      }
+
+      if (categoryFilter) {
+        categoryFilter.addEventListener("change", filterVideos);
+      }
+
+      if (resetButton) {
+        resetButton.addEventListener("click", () => {
+          if (yearFilter) yearFilter.value = "all";
+          if (categoryFilter) categoryFilter.value = "all";
+          filterVideos();
+        });
+      }
+
+      document.querySelectorAll(".video-thumbnail").forEach(link => {
+        link.addEventListener("click", event => {
+          event.preventDefault();
+          const title = link.dataset.videoTitle || "Cette vidéo";
+          console.log(`Lecture de la vidéo : ${title}`);
+        });
+      });
+
+      document.querySelectorAll("[data-action='youtube']").forEach(link => {
+        link.addEventListener("click", event => {
+          if (link.getAttribute("href") === "#") {
+            event.preventDefault();
+            console.log("URL de la chaîne YouTube à ajouter.");
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-action='live']").forEach(link => {
+        link.addEventListener("click", event => {
+          if (link.getAttribute("href") === "#") {
+            event.preventDefault();
+            console.log("URL du prochain direct à ajouter.");
+          }
+        });
+      });
+
+      filterVideos();
+    });
+  </script>
+</body>
+</html>

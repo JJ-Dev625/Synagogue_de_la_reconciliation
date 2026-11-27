@@ -3,7 +3,7 @@
    Il marche, saute, salue, dort, parle dans une bulle, désigne un élément
    (anneau doré) et s'en approche. Visite guidée, menu, silence, glisser-déposer.
    <script src="js/bot.js" defer></script>   (la racine du site est détectée)
-   API : window.Aylo.say(html, opts) · goTo(sel) · hide() · tour() · menu() · mute() · unmute()
+   API : window.Aylo.say(html, opts) · goTo(sel) · hide() · tour() · menu() · mute() · unmute() · isMuted()
    Les messages acceptent du HTML : échapper toute donnée utilisateur.
    ========================================================================== */
 (() => {
@@ -35,11 +35,12 @@
        actions : boutons propres à la page · tour : étapes { sel, title, text }
        Sans "tour", la visite est fabriquée à partir des sections de la page. */
     const L = {
-        live:       { label: '📡 Culte en direct',        href: 'pages/multimedia/videos.html#direct' },
+        live:       { label: '📡 Culte en direct',        href: 'pages/multimedia/direct.html' },
         contact:    { label: '🙏 Prière / nous écrire',   href: 'pages/contact.html' },
         programme:  { label: '📅 Programmes et cultes',   href: 'pages/programme.html' },
         apropos:    { label: '⛪ Découvrir la vision',    href: 'pages/a-propos.html' },
-        communaute: { label: '🤝 Rejoindre un département', href: 'pages/communaute/index.html' }
+        communaute: { label: '🤝 Rejoindre un département', href: 'pages/communaute/index.html' },
+        medias:     { label: '🎬 Bibliothèque médias',    href: 'pages/multimedia/index.html' }
     };
     const PAGES = {
         index: {
@@ -49,7 +50,7 @@
             tour: [
                 { sel: '.logo', title: 'Votre repère', text: 'Ce logo vous ramène à l’accueil depuis n’importe quelle page.' },
                 { sel: '.desktop-nav', title: 'Le menu principal', text: 'L’Église, Programmes, Communauté, Médias et Contact.' },
-                { sel: '#menuToggle', title: 'Le menu', text: 'Touchez ce bouton : l’Église, les programmes, les départements et le contact.' },
+                { sel: '#menuToggle', title: 'Le menu', text: 'Touchez ce bouton : l’Église, les programmes, les départements, les médias et l’interrupteur Aylo.' },
                 { sel: '.live-badge-btn', title: 'Culte en direct', text: 'Quand ce badge rouge pulse, suivez le culte en direct.' },
                 { sel: '#themeToggle', title: 'Clair ou sombre', text: 'Changez l’apparence du site. Votre choix est mémorisé.' },
                 { sel: '.hero-actions', title: 'Pour commencer', text: 'Rejoignez le culte en direct ou découvrez la vision de l’Église.' },
@@ -62,8 +63,23 @@
         'a-propos': { welcome: 'Vous êtes sur la page de l’Église. Je vous la fais visiter ?', actions: [L.programme, L.communaute, L.live] },
         programme:  { welcome: 'Ici, les horaires des cultes et des rencontres.',               actions: [L.live, L.contact, L.apropos] },
         contact:    { welcome: 'Une prière à confier ou un message ? Vous êtes au bon endroit.', actions: [L.programme, L.communaute, L.live] },
+        'pour-vous':{ welcome: 'Explorez les parcours et démarches qui vous correspondent.',  actions: [L.contact, L.communaute, L.live] },
         communaute: { welcome: 'Chaque département est un foyer de service. Je vous aide à vous repérer.', actions: [L.contact, L.programme, L.live] },
-        multimedia: { welcome: 'Direct, enseignements et vidéos : je peux vous orienter.',      actions: [L.programme, L.contact, L.communaute] }
+        louange:    { welcome: 'Chant, instruments, direction musicale et répétitions au service de Dieu.', actions: [L.communaute, L.contact, L.live] },
+        jeunes:     { welcome: 'Découvrez la dynamique et les rencontres de la jeunesse.',      actions: [L.communaute, L.contact, L.live] },
+        intercession:{ welcome: 'Un espace dédié à la prière et à l’intercession pour l’Église et les nations.', actions: [L.communaute, L.contact, L.live] },
+        ecodim:     { welcome: 'L’accueil et l’encadrement des enfants : chaque génération compte.', actions: [L.communaute, L.contact, L.live] },
+        'securite-accueil': { welcome: 'Accueil, orientation, vigilance et ordre lors des rassemblements.', actions: [L.communaute, L.contact, L.live] },
+        audiovisuel:{ welcome: 'Son, image, diffusion et supports multimédia au service des cultes.', actions: [L.communaute, L.medias, L.live] },
+        multimedia: { welcome: 'Direct, photos, vidéos et documents : je peux vous orienter.',  actions: [L.live, L.programme, L.contact] },
+        direct:     {
+            welcome: 'Voici l’espace du <strong>direct</strong>. Vous pouvez consulter le flux ou partager le lien.',
+            tip: { sel: '.direct-player-shell', text: 'Quand une diffusion est active, le lecteur apparaît ici.' },
+            actions: [L.programme, { label: '🎥 Voir les vidéos', href: 'pages/multimedia/videos.html' }, L.contact]
+        },
+        photos:     { welcome: 'Parcourez les galeries photos par année et par événement.',    actions: [L.medias, { label: '🎥 Voir les vidéos', href: 'pages/multimedia/videos.html' }, L.live] },
+        videos:     { welcome: 'Retrouvez nos prédications, enseignements et moments forts.',  actions: [L.live, { label: '📄 Documents', href: 'pages/multimedia/documents.html' }, L.contact] },
+        documents:  { welcome: 'Filtrez nos supports d’enseignement, programmes et ressources.', actions: [L.medias, L.programme, L.contact] }
     };
     const file = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
     const page = Object.assign({ welcome: 'Je suis là pour vous guider sur le site.', actions: [L.live, L.programme, L.contact] }, PAGES[document.body.dataset.page || file] || {});
@@ -120,6 +136,35 @@
     let speaking = false, busy = false, dragging = false, sleeping = false, muted = false, tourActive = false;
     let progScroll = false, skipTyping = false, token = 0, spotEl = null, lastAuto = 0, autoCount = 0;
     let typingT, hideT, roamT, idleT, moodT;
+
+    /* ---------- Synchronisation interrupteur sidebar ---------- */
+    function syncSidebarSwitch() {
+        const toggle = $('#ayloSidebarToggle');
+        const status = $('#ayloSidebarStatus');
+        const active = !muted;
+        if (toggle) {
+            toggle.setAttribute('aria-checked', String(active));
+            toggle.classList.toggle('is-active', active);
+            toggle.classList.toggle('is-muted', muted);
+        }
+        if (status) {
+            status.textContent = active ? 'Activé' : 'Désactivé';
+        }
+        if (root) {
+            root.classList.toggle('is-muted', muted);
+            root.hidden = muted;
+        }
+    }
+
+    function bindSidebarSwitch() {
+        const toggle = $('#ayloSidebarToggle');
+        if (!toggle || toggle.dataset.ayloBound === '1') return;
+        toggle.dataset.ayloBound = '1';
+        toggle.addEventListener('click', () => {
+            if (muted) unmute();
+            else mute();
+        });
+    }
 
     function build() {
         root = document.createElement('div');
@@ -294,6 +339,7 @@
                  sticky, hold(ms), once(clé), persist, auto (spontané), soft (respecte le silence) */
     async function say(html, o) {
         const opts = Object.assign({ mood: 'happy', actions: [], target: null, spotlight: true }, o || {});
+        if (muted && !opts.allowWhenMuted) return false;
         if ((opts.auto || opts.soft) && muted) return false;
         if (opts.auto) {
             if (speaking || userTyping() || document.hidden) return false;
@@ -343,7 +389,7 @@
         roamT = setTimeout(roam, rand(22000, 38000));
     }
     async function roam() {
-        if (speaking || dragging || busy || document.hidden || userTyping() || sleeping) return scheduleRoam();
+        if (speaking || dragging || busy || document.hidden || userTyping() || sleeping || muted) return scheduleRoam();
         const b = bounds();
         const xs = [b.left + 4, b.right - W - 4], ys = [b.top + 10, (b.top + b.bottom - H) / 2, b.bottom - H - 2];
         const pts = xs.flatMap((x) => ys.map((y) => ({ x, y }))).filter((p) => Math.hypot(p.x - pos.x, p.y - pos.y) > 120);
@@ -366,8 +412,8 @@
             names.add(a.label); acts.push(a);
         });
         acts.push(muted ? { label: '🔔 Réveille-toi', run: unmute, ghost: true } : { label: '🔇 Silence', run: mute, ghost: true });
-        say('Que souhaitez-vous faire ?', { actions: acts, hold: 20000 }).then(() => {
-            if (viaKeyboard) { const c = $('.aylo-chip', actionsEl); if (c) c.focus(); }
+        say('Que souhaitez-vous faire ?', { actions: acts, hold: 20000 }).then((shown) => {
+            if (shown && viaKeyboard) { const c = $('.aylo-chip', actionsEl); if (c) c.focus(); }
         });
     }
     function sectionsMenu() {
@@ -376,13 +422,33 @@
         say('Quelle section voulez-vous voir ?', { actions: acts, sticky: true });
     }
     function mute() {
-        muted = true; store.set(KEY_MUTED, 'true'); clearTimeout(roamT);
-        say('D’accord, je me repose 😴 Touchez-moi si vous avez besoin !', {});
+        muted = true;
+        store.set(KEY_MUTED, 'true');
+        clearTimeout(roamT);
+        clearTimeout(hideT);
+        clearTimeout(typingT);
+        bubble.classList.remove('show');
+        root.classList.remove('speaking');
+        hideSpot();
+        speaking = false;
+        tourActive = false;
+        doSleep();
+        syncSidebarSwitch();
+        srEl.textContent = 'Assistant Aylo désactivé.';
     }
     function unmute() {
-        muted = false; store.set(KEY_MUTED, 'false'); wake(); scheduleRoam(); jump();
+        muted = false;
+        store.set(KEY_MUTED, 'false');
+        syncSidebarSwitch();
+        const b = bounds(), home = { x: b.right - W - 4, y: b.bottom - H - 2 };
+        pos = clampPos(pos.x || home.x, pos.y || home.y);
+        instantPlace(pos);
+        wake();
+        scheduleRoam();
+        jump();
         say('Me revoilà ! 💪 Je vous guide quand vous voulez.', { mood: 'surprised' });
     }
+    const isMuted = () => muted;
 
     /* ---------- Visite guidée ---------- */
     function tour() {
@@ -423,7 +489,7 @@
     function bindUI() {
         let drag = null, suppress = false;
         bodyBtn.addEventListener('pointerdown', (e) => {
-            if (e.button !== 0) return;
+            if (e.button !== 0 || muted) return;
             drag = { sx: e.clientX, sy: e.clientY, ox: e.clientX - pos.x, oy: e.clientY - pos.y, moved: false, id: e.pointerId };
         });
         addEventListener('pointermove', (e) => {
@@ -448,12 +514,13 @@
         addEventListener('pointercancel', endDrag);
 
         bodyBtn.addEventListener('click', (e) => {
-            if (suppress) return;
+            if (suppress || muted) return;
             wake();
             if (bubble.classList.contains('show') && !tourActive) return hide();
             menu(e.detail === 0);
         });
         bodyBtn.addEventListener('keydown', (e) => {
+            if (muted) return;
             const k = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key];
             if (!k) return;
             e.preventDefault();
@@ -465,11 +532,19 @@
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bubble.classList.contains('show')) hide(); });
         ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => addEventListener(ev, () => { resetIdle(); if (sleeping && !muted) wake(); }, { passive: true }));
         addEventListener('scroll', () => { if (spotEl && !progScroll) hideSpot(); }, { passive: true });
-        const reclamp = () => { size(); pos = clampPos(pos.x, pos.y); instantPlace(pos); if (bubble.classList.contains('show')) placeBubble(); updateSpot(); };
+        const reclamp = () => {
+            size();
+            pos = clampPos(pos.x, pos.y);
+            instantPlace(pos);
+            if (bubble.classList.contains('show')) placeBubble();
+            updateSpot();
+            bindSidebarSwitch();
+            syncSidebarSwitch();
+        };
         addEventListener('resize', reclamp);
         addEventListener('orientationchange', reclamp);
         setInterval(() => {
-            if (sleeping || dragging) return;
+            if (sleeping || dragging || muted) return;
             root.classList.add('blink');
             setTimeout(() => root.classList.remove('blink'), 140);
         }, 4200);
@@ -479,12 +554,19 @@
     function init() {
         if ($('.aylo')) return;
         muted = store.get(KEY_MUTED) === 'true';
-        build(); size(); bindUI();
+        build(); size(); bindUI(); bindSidebarSwitch(); syncSidebarSwitch();
         const b = bounds(), home = { x: b.right - W - 4, y: b.bottom - H - 2 };
+        if (muted) {
+            pos = home;
+            instantPlace(pos);
+            doSleep();
+            return;
+        }
         pos = { x: b.vw + 20, y: home.y };            // entre par la droite de l'écran
         instantPlace(pos);
         root.classList.add('is-ready');
         setTimeout(async () => {
+            if (muted) return;
             await moveTo(home.x, home.y);
             if (muted) return doSleep();
             intro();
@@ -492,6 +574,6 @@
         scheduleRoam(); resetIdle();
     }
 
-    window.Aylo = { say, goTo, hide, tour, menu, mute, unmute };
+    window.Aylo = { say, goTo, hide, tour, menu, mute, unmute, isMuted };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

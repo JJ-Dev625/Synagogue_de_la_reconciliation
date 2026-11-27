@@ -1,0 +1,72 @@
+/* =========================================================
+   PAGE LOUANGE — CORRECTIF VISUEL (COMPLÉMENT DE STYLE & COMMUNAUTE)
+========================================================= */
+
+.com-pillar-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.com-pillar-media {
+  position: relative;
+  width: 100%;
+  height: 170px;
+  flex-shrink: 0;
+  background-size: cover;
+  background-position: center 20%;
+  background-repeat: no-repeat;
+}
+
+.com-pillar-body {
+  position: relative;
+  z-index: 2;
+  padding: 20px 22px 24px;
+  background: var(--surface);
+}
+
+.com-pillar-icon {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(212, 175, 55, .14);
+  color: var(--gold);
+  border: 1px solid rgba(212, 175, 55, .3);
+  font-size: 1.1rem;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.com-pillar-body h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.com-pillar-body p {
+  color: var(--text-light);
+  font-size: .92rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  .com-pillar-media {
+    height: 155px;
+  }
+
+  .com-pillar-body {
+    padding: 18px;
+  }
+}
