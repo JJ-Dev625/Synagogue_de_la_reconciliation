@@ -6,7 +6,7 @@
     'use strict';
 
     const script = document.currentScript;
-    const ROOT = script && script.src ? script.src.replace(/js\/main\.js.*$/, '') : '/';
+    const ROOT = script && script.src ? script.src.replace(/js\/main\.js.*$/, '') : './';
     const $ = (s, p = document) => p.querySelector(s);
     const $$ = (s, p = document) => [...p.querySelectorAll(s)];
     const store = {
@@ -61,32 +61,43 @@
     const ayloToggle = $('#ayloSidebarToggle');
     const ayloStatus = $('#ayloSidebarStatus');
 
-    const applyAyloState = (enabled, emitEvent = true) => {
+    const getStoredAyloEnabled = () => {
+        const muted = store.get('aylo_muted');
+        if (muted !== null) return muted !== 'true';
+        return store.get('aylo_enabled') !== 'false';
+    };
+
+    const syncAyloSidebarUI = (enabled) => {
         const isEnabled = Boolean(enabled);
         document.body.classList.toggle('aylo-disabled', !isEnabled);
-        store.set('aylo_enabled', isEnabled ? 'true' : 'false');
 
         if (ayloToggle) {
             ayloToggle.setAttribute('aria-checked', String(isEnabled));
             ayloToggle.classList.toggle('active', isEnabled);
+            ayloToggle.classList.toggle('is-active', isEnabled);
+            ayloToggle.classList.toggle('is-muted', !isEnabled);
         }
         if (ayloStatus) {
             ayloStatus.textContent = isEnabled ? 'Activé' : 'Désactivé';
         }
+    };
 
-        $$('#ayloWidget, #ayloBot, .aylo-widget, .aylo-bot, [data-aylo]').forEach((el) => {
-            if (el === ayloToggle || el === ayloStatus) return;
-            el.hidden = !isEnabled;
-            el.style.display = isEnabled ? '' : 'none';
-        });
+    const applyAyloState = (enabled, emitEvent = true) => {
+        const isEnabled = Boolean(enabled);
+        store.set('aylo_muted', String(!isEnabled));
+        store.set('aylo_enabled', String(isEnabled));
+        syncAyloSidebarUI(isEnabled);
 
         if (emitEvent) {
+            if (window.Aylo) {
+                if (isEnabled && typeof window.Aylo.unmute === 'function') window.Aylo.unmute();
+                if (!isEnabled && typeof window.Aylo.mute === 'function') window.Aylo.mute();
+            }
             document.dispatchEvent(new CustomEvent('aylo:toggle', { detail: { enabled: isEnabled } }));
         }
     };
 
-    const initialAyloEnabled = store.get('aylo_enabled') !== 'false';
-    applyAyloState(initialAyloEnabled, false);
+    syncAyloSidebarUI(getStoredAyloEnabled());
 
     if (ayloToggle) {
         ayloToggle.addEventListener('click', () => {
@@ -94,6 +105,13 @@
             applyAyloState(nextState, true);
         });
     }
+
+    document.addEventListener('aylo:state', (e) => {
+        if (e.detail && typeof e.detail.muted === 'boolean') {
+            store.set('aylo_enabled', String(!e.detail.muted));
+            syncAyloSidebarUI(!e.detail.muted);
+        }
+    });
 
     /* ---------- Thème clair / sombre (header) ---------- */
     const themeToggle = $('#themeToggle');
@@ -119,7 +137,8 @@
     $$('.nav-link, .bottom-nav-item').forEach((a) => {
         const href = a.getAttribute('href');
         if (!href) return;
-        const u = new URL(href, location.href);
+        let u;
+        try { u = new URL(href, location.href); } catch { return; }
         if (u.hash) return;
         a.classList.toggle('active', clean(u.pathname) === clean(location.pathname));
     });
@@ -167,6 +186,8 @@
 
     /* ---------- Service Worker (chemin relatif à la racine du site) ---------- */
     if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register(ROOT + 'sw.js').catch((err) => console.log('SW error:', err));
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register(ROOT + 'sw.js').catch((err) => console.log('SW error:', err));
+        });
     }
 })();

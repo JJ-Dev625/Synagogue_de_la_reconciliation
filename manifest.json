@@ -1,0 +1,24 @@
+{
+  "name": "La Synagogue de la Réconciliation",
+  "short_name": "La Synagogue",
+  "description": "Plateforme communautaire, directs, enseignements et programmes de La Synagogue de la Réconciliation.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#001638",
+  "theme_color": "#001638",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "./images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
